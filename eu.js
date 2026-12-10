@@ -33,7 +33,7 @@
         var hd = it.hoodie;
         hdBox.hidden = !hd;
         if (hd) {
-          if (hdImg && hdImg.getAttribute('src') !== hd.img) { hdImg.src = hd.img; hdImg.alt = hd.name + ' on model'; }
+          if (hdImg) { if (hdImg.getAttribute('src') !== hd.img) hdImg.src = hd.img; hdImg.alt = hd.name + ' on model'; }
           if (hdImgLink) hdImgLink.href = utm(hd.buy);
           if (hdName) hdName.textContent = hd.name;
           if (hdPrice) hdPrice.textContent = hd.price;
