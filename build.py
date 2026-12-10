@@ -48,7 +48,7 @@ dates_by_wb = {}
 for r in C['calendar']:
     if race_wb(r) != FALLBACK or r.get('wb') == FALLBACK: dates_by_wb.setdefault(race_wb(r), []).append(r['dates'])
 wb_items = [{'key': p['key'], 'city': p['city'], 'name': p['name'], 'price': p['price'], 'buy': p['buy'],
-             'dates': ' · '.join(dates_by_wb.get(p['key'], []))} for p in C['windbreakers']]
+             'dates': p.get('datesLabel') or ' · '.join(dates_by_wb.get(p['key'], []))} for p in C['windbreakers']]
 race_map = {}
 for r in C['calendar']:
     for slug in [r['slug']] + r.get('aliases', []):
@@ -92,7 +92,7 @@ racedata = json.dumps(races, ensure_ascii=False).replace('</', '<\\/')
 
 LOGO = '<span class="Wordmark__logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.5L21 20.5H16.6L12 11.2L7.4 20.5H3L12 2.5Z" fill="#FFFFFF"/><path d="M8.8 15.8H15.2L16.7 18.8H7.3L8.8 15.8Z" fill="#0066ff"/></svg></span><span class="Wordmark__text"><strong>Apex</strong><span>Hybrid Co</span></span>'
 TITLE = 'Apex Hybrid Co EU | Race Day Windbreakers and Race Gear for Europe'
-DESC = 'Apex Hybrid Co for Europe: city Race Day Windbreakers for London, Paris, Frankfurt and Stockholm, plus tees and hoodies for hybrid racing. EU VAT and duties included at checkout.'
+DESC = C.get('copy', {}).get('description') or 'Apex Hybrid Co for Europe: Race Day Windbreakers for HYRX races across Europe, plus tees and hoodies for hybrid racing.'
 US = e(C['usSite']); ALL = e(C['shopAllEU'])
 SPOT_JS = """(function(){function spot(){try{var r=new URLSearchParams(location.search).get('race');if(!r)return;r=r.toLowerCase().replace(/[^a-z0-9-]/g,'');var d=JSON.parse(document.getElementById('raceData').textContent)[r];if(!d)return;var s=document.getElementById('raceSpot');s.innerHTML='<div class="Wrap Spot__in"><a class="Spot__img" href="'+d.buy+'"><img src="'+d.img+'" alt="'+d.name+' on model" width="800" height="1067" decoding="async"></a><div class="Spot__txt"><p class="Eyebrow">Racing '+d.city+' &middot; '+d.dates+'</p><h2>'+d.name+'</h2><p class="Price">'+d.price+'</p><small class="CurNote">Charged in your local currency at checkout</small><a class="Btn Btn--cobalt Btn--lg" href="'+d.buy+'">Buy</a></div></div><div class="Wrap">'+(d.fast||'')+'</div>';s.hidden=false;document.documentElement.classList.add('has-race');var li=document.getElementById('race-'+(d.cal||r));if(li)li.classList.add('Cal__item--pick');if(window.apexUtmUrl){var fl=s.querySelectorAll('a[href*="fourthwall.com"]');for(var k=0;k<fl.length;k++)fl[k].href=window.apexUtmUrl(fl[k].href);}}catch(_){}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',spot);else spot();})();"""
 
@@ -138,7 +138,7 @@ BODY = f'''
       <div class="Wrap EUHero__in">
         <p class="Eyebrow">Apex Hybrid Co Europe · 2026 / 2027 Season</p>
         <h1>Built for Europe's race season</h1>
-        <p class="Dek">HYROX race gear for European athletes: city Race Day Windbreakers for London, Paris, Frankfurt and Stockholm, plus race tees and hoodies for every start line.</p>
+        <p class="Dek">{e(C.get("copy", {}).get("heroDek") or "Race gear for European athletes: Race Day Windbreakers for HYRX races across Europe, plus race tees and hoodies for every start line.")}</p>
         <div class="EUHero__cta">
           <a class="Btn Btn--cobalt Btn--lg" href="{ALL}">Shop all EU gear</a>
           <a class="Btn Btn--ghost Btn--lg" href="#eu-windbreakers">City windbreakers</a>

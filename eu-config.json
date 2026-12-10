@@ -58,7 +58,8 @@
    "city": "Europe 26/27 Tour",
    "name": "Europe 26/27 Tour Windbreaker",
    "price": "$68",
-   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/europe-26-27-tour-windbreaker"
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/europe-26-27-tour-windbreaker",
+   "datesLabel": "26/27 SEASON"
   }
  ],
  "gear": [
@@ -362,5 +363,10 @@
   "front": "london-olympia",
   "back": "london-olympia-b",
   "_note": "Fixed photo for the windbreaker toggle module (London Olympia EU on-model front). City chips never change the photo; they only change the city label, dates and Buy link."
+ },
+ "copy": {
+  "_note": "Site copy. Keep generic: no city list, no HYROX word (HYRX is OK), no shipping or arrival claims.",
+  "description": "Apex Hybrid Co for Europe: Race Day Windbreakers for HYRX races across Europe, plus tees and hoodies for hybrid racing. EU VAT and duties included at checkout.",
+  "heroDek": "Race gear for European athletes: Race Day Windbreakers for HYRX races across Europe, plus race tees and hoodies for every start line."
  }
 }
