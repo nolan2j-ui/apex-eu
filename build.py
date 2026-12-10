@@ -4,6 +4,7 @@ Usage: python3 build.py"""
 import json, html, datetime
 C = json.load(open('eu-config.json', encoding='utf-8'))
 e = html.escape
+IMG_V = '?v=20261209eu2'  # bump when card photos change (GitHub Pages caches images 10 min)
 MON = {m: i for i, m in enumerate(['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], 1)}
 
 def iso_range(s):
@@ -21,8 +22,8 @@ def card(p, wb=False, lazy=True):
     return f'''
           <article class="Card" id="{pid}">
             <div class="Card__media"><a class="Card__hit" href="{b}" aria-label="{e(p['name'])}">
-              <img class="Card__img" src="images/{k}.webp" alt="{alt}" width="800" height="1067"{load}>
-              <img class="Card__img Card__img--b" src="images/{k}-b.webp" alt="{e(p['name'])} back view on model" width="800" height="1067" loading="lazy" decoding="async">
+              <img class="Card__img" src="images/{k}.webp{IMG_V}" alt="{alt}" width="800" height="1067"{load}>
+              <img class="Card__img Card__img--b" src="images/{k}-b.webp{IMG_V}" alt="{e(p['name'])} back view on model" width="800" height="1067" loading="lazy" decoding="async">
             </a></div>
             <div class="Card__body">
               {kind}
@@ -49,7 +50,7 @@ def fast_row(exclude=None, cls=''):
     gear = {p['key']: p for p in C['gear']}
     items = [gear[k] for k in FAST['items'] if k in gear and k != exclude][:3]
     if not items: return ''
-    li = ''.join(f'<a class="Fast__item" href="{e(p["buy"])}"><img src="images/{p["key"]}-t.webp" alt="{e(p["name"])} tee on model" width="120" height="160" loading="lazy" decoding="async"><span><strong>{e(p["name"])}</strong><small>{e(p["price"])} · Buy</small></span></a>' for p in items)
+    li = ''.join(f'<a class="Fast__item" href="{e(p["buy"])}"><img src="images/{p["key"]}-t.webp{IMG_V}" alt="{e(p["name"])} tee on model" width="120" height="160" loading="lazy" decoding="async"><span><strong>{e(p["name"])}</strong><small>{e(p["price"])} · Buy</small></span></a>' for p in items)
     return f'<div class="Fast{cls}"><p class="Fast__label">{e(FAST["label"])}<small> {e(FAST["note"])}</small></p><div class="Fast__row">{li}</div></div>'
 
 # spotlight data for ?race=<slug>
@@ -59,7 +60,7 @@ races = {}
 for r in C['calendar']:
     p = prod[r['product']]
     entry = {'city': r['city'], 'dates': r['dates'], 'name': p['name'], 'kind': p.get('kind', 'Windbreaker'),
-             'price': p['price'], 'img': f"images/{p['key']}.webp", 'buy': p['buy'], 'fast': fast_row(exclude=p['key'], cls=' Fast--spot'), 'cal': r['slug']}
+             'price': p['price'], 'img': f"images/{p['key']}.webp{IMG_V}", 'buy': p['buy'], 'fast': fast_row(exclude=p['key'], cls=' Fast--spot'), 'cal': r['slug']}
     for slug in [r['slug']] + r.get('aliases', []):
         races[slug] = entry
 racedata = json.dumps(races, ensure_ascii=False).replace('</', '<\\/')
@@ -68,7 +69,7 @@ LOGO = '<span class="Wordmark__logo" aria-hidden="true"><svg width="20" height="
 TITLE = 'Apex Hybrid Co EU | Race Day Windbreakers and Race Gear for Europe'
 DESC = 'Apex Hybrid Co for Europe: city Race Day Windbreakers for London, Paris, Frankfurt and Stockholm, plus tees and hoodies for hybrid racing. EU VAT and duties included at checkout.'
 US = e(C['usSite']); ALL = e(C['shopAllEU'])
-SPOT_JS = """(function(){try{var r=new URLSearchParams(location.search).get('race');if(!r)return;r=r.toLowerCase().replace(/[^a-z0-9-]/g,'');var d=JSON.parse(document.getElementById('raceData').textContent)[r];if(!d)return;var s=document.getElementById('raceSpot');s.innerHTML='<div class="Wrap Spot__in"><a class="Spot__img" href="'+d.buy+'"><img src="'+d.img+'" alt="'+d.name+' on model" width="800" height="1067" decoding="async"></a><div class="Spot__txt"><p class="Eyebrow">Racing '+d.city+' &middot; '+d.dates+'</p><h2>'+d.name+'</h2><p class="Price">'+d.price+'</p><small class="CurNote">Charged in your local currency at checkout</small><a class="Btn Btn--cobalt Btn--lg" href="'+d.buy+'">Buy</a></div></div><div class="Wrap">'+(d.fast||'')+'</div>';s.hidden=false;document.documentElement.classList.add('has-race');var li=document.getElementById('race-'+(d.cal||r));if(li)li.classList.add('Cal__item--pick');}catch(_){}})();"""
+SPOT_JS = """(function(){function spot(){try{var r=new URLSearchParams(location.search).get('race');if(!r)return;r=r.toLowerCase().replace(/[^a-z0-9-]/g,'');var d=JSON.parse(document.getElementById('raceData').textContent)[r];if(!d)return;var s=document.getElementById('raceSpot');s.innerHTML='<div class="Wrap Spot__in"><a class="Spot__img" href="'+d.buy+'"><img src="'+d.img+'" alt="'+d.name+' on model" width="800" height="1067" decoding="async"></a><div class="Spot__txt"><p class="Eyebrow">Racing '+d.city+' &middot; '+d.dates+'</p><h2>'+d.name+'</h2><p class="Price">'+d.price+'</p><small class="CurNote">Charged in your local currency at checkout</small><a class="Btn Btn--cobalt Btn--lg" href="'+d.buy+'">Buy</a></div></div><div class="Wrap">'+(d.fast||'')+'</div>';s.hidden=false;document.documentElement.classList.add('has-race');var li=document.getElementById('race-'+(d.cal||r));if(li)li.classList.add('Cal__item--pick');}catch(_){}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',spot);else spot();})();"""
 
 HEAD = f'''<!doctype html>
 <html lang="en-150">
