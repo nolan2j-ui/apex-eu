@@ -79,8 +79,8 @@ prod = {p['key']: dict(p, group='wb') for p in C['windbreakers']}
 prod.update({p['key']: dict(p, group='gear') for p in C['gear']})
 races = {}
 for r in C['calendar']:
-    # spotlight shows the race's own -eu windbreaker when it has one ('wb'); otherwise its 'product'
-    p = prod[race_wb(r)] if r.get('wb') in wb_keys else prod[r['product']]
+    # spotlight always matches the race's calendar windbreaker link: own -eu windbreaker ('wb') or the Tour windbreaker fallback
+    p = prod[race_wb(r)]
     # one fixed thumbnail (London Olympia EU on-model front) for every windbreaker spotlight
     img_key = THUMB.get('front', 'london-olympia') if p.get('group') == 'wb' else p['key']
     if not os.path.exists(f"images/{img_key}.webp"): img_key = THUMB.get('front', 'london-olympia')
