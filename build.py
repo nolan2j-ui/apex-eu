@@ -53,6 +53,14 @@ for r in C['calendar']:
     if race_wb(r) != FALLBACK or r.get('wb') == FALLBACK: dates_by_wb.setdefault(race_wb(r), []).append(r['dates'])
 wb_items = [{'key': p['key'], 'city': p['city'], 'name': p['name'], 'price': p['price'], 'buy': p['buy'],
              'img': f"images/{wb_photo(p)}.webp{IMG_V}", 'dates': p.get('datesLabel') or ' · '.join(dates_by_wb.get(p['key'], []))} for p in C['windbreakers']]
+# optional city hoodie (19 EU race-day hoodies): shown as a second product card under the windbreaker in the toggle module
+hoodie_by_key = {}
+for p in C['windbreakers']:
+    h = p.get('hoodie')
+    if h and os.path.exists(f"images/{h['photo']}.webp"):
+        hoodie_by_key[p['key']] = {'name': h['name'], 'price': h['price'], 'buy': h['buy'], 'img': f"images/{h['photo']}.webp{IMG_V}"}
+for it in wb_items:
+    if it['key'] in hoodie_by_key: it['hoodie'] = hoodie_by_key[it['key']]
 race_map = {}
 for r in C['calendar']:
     for slug in [r['slug']] + r.get('aliases', []):
@@ -62,6 +70,7 @@ wbdata = json.dumps({'items': wb_items, 'raceMap': race_map, 'fallback': FALLBAC
 _today = datetime.date.today().isoformat()
 _init_key = next((race_wb(r) for r in C['calendar'] if iso_range(r['dates'])[1] >= _today), FALLBACK)
 _init_item = next((it for it in wb_items if it['key'] == _init_key), wb_items[0])
+init_hd = hoodie_by_key.get(_init_key)
 first = _init_item
 thumb_front = _init_item['img']
 chips = ''.join(f'<button type="button" data-wb="{e(p["key"])}" aria-pressed="false">{e(p["city"])}</button>' for p in C['windbreakers'])
@@ -71,6 +80,8 @@ for r in C['calendar']:
     s, en = iso_range(r['dates']); own = r.get('wb') in wb_keys
     wb = r['wb'] if own else FALLBACK
     tag = f'<em><a href="#eu-windbreakers" data-wb="{e(wb)}">{"City windbreaker" if own else "Tour windbreaker"}</a></em>'
+    if own and wb in hoodie_by_key:
+        tag += f'<em><a href="#eu-windbreakers" data-wb="{e(wb)}">Hoodie</a></em>'
     cal += f'''
           <li class="Cal__item{' Cal__item--wb' if own else ''}" id="race-{r['slug']}" data-start="{s}" data-end="{en}" data-wb="{e(wb)}"><small>{e(r['country'])}</small><strong>{e(r['city'])}</strong><span>{e(r['dates'])}</span>{tag}</li>'''
 
@@ -125,7 +136,7 @@ HEAD = f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="eu.css?v=20261209eu3">
+<link rel="stylesheet" href="eu.css?v=20261210hd1">
 </head>
 <body id="top">
   <header class="SiteHead">
@@ -150,17 +161,17 @@ BODY = f'''
         <p class="Dek">{e(C.get("copy", {}).get("heroDek") or "Race gear for European athletes: Race Day Windbreakers for HYRX races across Europe, plus race tees and hoodies for every start line.")}</p>
         <div class="EUHero__cta">
           <a class="Btn Btn--cobalt Btn--lg" href="{ALL}">Shop all EU gear</a>
-          <a class="Btn Btn--ghost Btn--lg" href="#eu-windbreakers">City windbreakers</a>
+          <a class="Btn Btn--ghost Btn--lg" href="#eu-windbreakers">City windbreakers &amp; hoodies</a>
           <a class="Btn Btn--ghost Btn--lg" href="#eu-calendar">Race calendar</a>
         </div>
         <ul class="EUHero__notes"><li>EU VAT and duties included at checkout</li><li>Charged in your local currency</li><li>Made to order</li></ul>
       </div>
     </section>
 
-    <section class="Sec Sec--dark" id="eu-windbreakers" aria-label="EU Race Day Windbreakers">
+    <section class="Sec Sec--dark" id="eu-windbreakers" aria-label="EU Race Day Windbreakers and Hoodies">
       <div class="Wrap">
         <div class="SectionHead">
-          <h2>EU city windbreakers.</h2>
+          <h2>EU city windbreakers &amp; hoodies.</h2>
           <p>Pick your race city. Every Buy button checks out through our Fourthwall store.</p>
         </div>
         <div class="Wb" id="wbModule">
@@ -177,6 +188,15 @@ BODY = f'''
             <p class="Price" id="wbPrice">{e(first['price'])}</p>
             <small class="CurNote">Charged in your local currency at checkout</small>
             <a class="Btn Btn--cobalt Btn--lg Wb__buy" id="wbBuy" href="{e(first['buy'])}">Buy</a>
+            <div class="WbHd" id="wbHd"{'' if init_hd else ' hidden'}>
+              <a class="WbHd__img" id="wbHdImgLink" href="{e(init_hd['buy']) if init_hd else '#'}" tabindex="-1" aria-hidden="true"><img id="wbHdImg" src="{init_hd['img'] if init_hd else 'images/hd-lyon.webp' + IMG_V}" alt="{e(init_hd['name']) + ' on model' if init_hd else ''}" width="800" height="1067" loading="lazy" decoding="async"></a>
+              <div class="WbHd__txt">
+                <p class="WbHd__kind">Hoodie</p>
+                <p class="WbHd__name" id="wbHdName">{e(init_hd['name']) if init_hd else ''}</p>
+                <p class="Price" id="wbHdPrice">{e(init_hd['price']) if init_hd else ''}</p>
+                <a class="Btn Btn--ghost WbHd__buy" id="wbHdBuy" href="{e(init_hd['buy']) if init_hd else '#'}">Buy hoodie</a>
+              </div>
+            </div>
           </div>
         </div>
         <script type="application/json" id="wbData">{wbdata}</script>
@@ -241,7 +261,7 @@ BODY = f'''
     <div class="Wrap Fine">Apex Hybrid Co is an independent athletic brand for hybrid racing and recovery. Not affiliated with or endorsed by HYROX World GmbH. HYROX is a registered trademark of its owner. Secure checkout and fulfillment by Fourthwall.</div>
   </footer>
 <script src="utm.js?v=20261209eu"></script>
-<script src="eu.js?v=20261209c" defer></script>
+<script src="eu.js?v=20261210hd1" defer></script>
 <script data-goatcounter="https://apexhybridco.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -207,3 +207,19 @@ html.has-race .EUHero__in{padding-top:48px}
 }
 .Wb__dates{font-size:15px;font-weight:600;color:#cbd5e1;margin:-6px 0 10px;font-variant-numeric:tabular-nums}
 .Wb__dates[hidden]{display:none}
+
+/* City hoodie card under the windbreaker in the city toggle module (hidden for cities without a hoodie) */
+.WbHd{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:center;margin-top:26px;padding:16px;border:1px solid #1f2937;border-radius:16px;background:rgba(255,255,255,.04);max-width:520px}
+.WbHd[hidden]{display:none}
+.WbHd__img{display:block;border-radius:10px;overflow:hidden;background:#e4e4e4;aspect-ratio:3/4}
+.WbHd__img img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+.WbHd__kind{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin:0 0 6px}
+.WbHd__name{font-size:22px;font-weight:600;letter-spacing:-.03em;color:#fff;margin:0 0 6px;line-height:1.1}
+.WbHd .Price{font-size:20px;color:#fff;margin:0}
+.WbHd__buy{margin-top:12px;color:#fff;border-color:rgba(255,255,255,.45);min-width:160px}
+.WbHd__buy:hover{background:#fff;color:var(--carbon)}
+.Cal__item em + em{margin-top:6px}
+@media (max-width:860px){
+  .WbHd{grid-template-columns:96px minmax(0,1fr);gap:14px;margin-top:18px;padding:12px;max-width:none}
+  .WbHd__name{font-size:19px}
+}

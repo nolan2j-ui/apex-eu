@@ -9,6 +9,8 @@
     var title = document.getElementById('wbTitle'), price = document.getElementById('wbPrice'), buy = document.getElementById('wbBuy');
     var cityEl = document.getElementById('wbCity'), datesEl = document.getElementById('wbDates');
     var current = null;
+    var hdBox = document.getElementById('wbHd'), hdImg = document.getElementById('wbHdImg'), hdImgLink = document.getElementById('wbHdImgLink');
+    var hdName = document.getElementById('wbHdName'), hdPrice = document.getElementById('wbHdPrice'), hdBuy = document.getElementById('wbHdBuy');
     function utm(u) { return window.apexUtmUrl ? window.apexUtmUrl(u) : u; }
     var photo = document.getElementById('wbFront');
     // Each chip shows that windbreaker's own -eu listing front on-model photo (it.img, from eu-config.json).
@@ -26,6 +28,18 @@
       price.textContent = it.price;
       buy.href = utm(it.buy);
       buy.setAttribute('aria-label', 'Buy ' + it.name);
+      // City hoodie card (only for cities with an EU race-day hoodie in eu-config.json).
+      if (hdBox) {
+        var hd = it.hoodie;
+        hdBox.hidden = !hd;
+        if (hd) {
+          if (hdImg && hdImg.getAttribute('src') !== hd.img) { hdImg.src = hd.img; hdImg.alt = hd.name + ' on model'; }
+          if (hdImgLink) hdImgLink.href = utm(hd.buy);
+          if (hdName) hdName.textContent = hd.name;
+          if (hdPrice) hdPrice.textContent = hd.price;
+          if (hdBuy) { hdBuy.href = utm(hd.buy); hdBuy.setAttribute('aria-label', 'Buy ' + hd.name); }
+        }
+      }
       var btns = chipsEl.querySelectorAll('button');
       for (var i = 0; i < btns.length; i++) {
         var on = btns[i].getAttribute('data-wb') === it.key;
