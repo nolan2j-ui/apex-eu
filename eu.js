@@ -37,7 +37,7 @@
     // Initial chip: ?race=<slug> -> that race's windbreaker; else #wb-<key>; else next upcoming race's windbreaker.
     var initial = null;
     try {
-      var r = (new URLSearchParams(location.search).get('race') || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
+      var r = (new URLSearchParams(location.search).get('race') || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9-]/g, '');
       if (r && WD.raceMap[r]) initial = WD.raceMap[r];
     } catch (_) {}
     var h = (location.hash || '').replace(/^#/, '');
