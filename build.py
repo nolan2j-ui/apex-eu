@@ -4,7 +4,7 @@ Usage: python3 build.py"""
 import json, html, datetime, os
 C = json.load(open('eu-config.json', encoding='utf-8'))
 e = html.escape
-IMG_V = '?v=20261209eu2'  # bump when card photos change (GitHub Pages caches images 10 min)
+IMG_V = '?v=20261209eu4'  # bump when card photos change (GitHub Pages caches images 10 min)
 MON = {m: i for i, m in enumerate(['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], 1)}
 
 def iso_range(s):
@@ -41,20 +41,29 @@ assert FALLBACK in wb_keys, 'windbreakerFallback must be a windbreaker key'
 def race_wb(r):
     return r['wb'] if r.get('wb') in wb_keys else FALLBACK
 
-# windbreaker toggle module data: ONE fixed photo (London Olympia EU on-model front); chips change city label, dates and Buy link only
+# windbreaker toggle module data: each chip shows that windbreaker's own -eu listing front on-model photo ('photo');
+# missing photo -> Tour photo (never another city's). Initial <img> = default chip (next upcoming race's windbreaker).
 THUMB = C.get('windbreakerThumbnail', {})
-thumb_front = f"images/{THUMB.get('front', 'london-olympia')}.webp{IMG_V}"
+def wb_photo(p):
+    ph = p.get('photo')
+    if ph and os.path.exists(f"images/{ph}.webp"): return ph
+    return 'wb-europe-tour'
 dates_by_wb = {}
 for r in C['calendar']:
     if race_wb(r) != FALLBACK or r.get('wb') == FALLBACK: dates_by_wb.setdefault(race_wb(r), []).append(r['dates'])
 wb_items = [{'key': p['key'], 'city': p['city'], 'name': p['name'], 'price': p['price'], 'buy': p['buy'],
-             'dates': p.get('datesLabel') or ' · '.join(dates_by_wb.get(p['key'], []))} for p in C['windbreakers']]
+             'img': f"images/{wb_photo(p)}.webp{IMG_V}", 'dates': p.get('datesLabel') or ' · '.join(dates_by_wb.get(p['key'], []))} for p in C['windbreakers']]
 race_map = {}
 for r in C['calendar']:
     for slug in [r['slug']] + r.get('aliases', []):
         race_map[slug] = race_wb(r)
 wbdata = json.dumps({'items': wb_items, 'raceMap': race_map, 'fallback': FALLBACK}, ensure_ascii=False).replace('</', '<\\/')
-first = wb_items[0]
+# initial photo: default chip = next upcoming race's windbreaker (same rule as eu.js), else fallback
+_today = datetime.date.today().isoformat()
+_init_key = next((race_wb(r) for r in C['calendar'] if iso_range(r['dates'])[1] >= _today), FALLBACK)
+_init_item = next((it for it in wb_items if it['key'] == _init_key), wb_items[0])
+first = _init_item
+thumb_front = _init_item['img']
 chips = ''.join(f'<button type="button" data-wb="{e(p["key"])}" aria-pressed="false">{e(p["city"])}</button>' for p in C['windbreakers'])
 gear_cards = ''.join(card(p) for p in C['gear'])
 cal = ''
@@ -81,9 +90,9 @@ races = {}
 for r in C['calendar']:
     # spotlight always matches the race's calendar windbreaker link: own -eu windbreaker ('wb') or the Tour windbreaker fallback
     p = prod[race_wb(r)]
-    # one fixed thumbnail (London Olympia EU on-model front) for every windbreaker spotlight
-    img_key = THUMB.get('front', 'london-olympia') if p.get('group') == 'wb' else p['key']
-    if not os.path.exists(f"images/{img_key}.webp"): img_key = THUMB.get('front', 'london-olympia')
+    # spotlight photo = that windbreaker's own -eu listing front on-model photo (Tour photo if it has none)
+    img_key = wb_photo(p) if p.get('group') == 'wb' else p['key']
+    if not os.path.exists(f"images/{img_key}.webp"): img_key = 'wb-europe-tour'
     entry = {'city': r['city'], 'dates': r['dates'], 'name': p['name'], 'kind': p.get('kind', 'Windbreaker'),
              'price': p['price'], 'img': f"images/{img_key}.webp{IMG_V}", 'buy': p['buy'], 'fast': fast_row(exclude=p['key'], cls=' Fast--spot'), 'cal': r['slug']}
     for slug in [r['slug']] + r.get('aliases', []):
@@ -157,7 +166,7 @@ BODY = f'''
         <div class="Wb" id="wbModule">
           <div class="Wb__media">
             <div class="Wb__photo" id="wbPhoto">
-              <img class="Wb__img" id="wbFront" src="{thumb_front}" alt="London Olympia Race Day Windbreaker on model" width="800" height="1067" decoding="async">
+              <img class="Wb__img" id="wbFront" src="{thumb_front}" alt="{e(_init_item['name'])} on model" width="800" height="1067" decoding="async">
             </div>
             <div class="Wb__chips" id="wbChips" role="group" aria-label="Choose a city">{chips}</div>
           </div>

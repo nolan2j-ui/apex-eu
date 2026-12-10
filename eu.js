@@ -10,11 +10,16 @@
     var cityEl = document.getElementById('wbCity'), datesEl = document.getElementById('wbDates');
     var current = null;
     function utm(u) { return window.apexUtmUrl ? window.apexUtmUrl(u) : u; }
-    // One fixed photo: chips only change the city label, dates, title, price and Buy link.
+    var photo = document.getElementById('wbFront');
+    // Each chip shows that windbreaker's own -eu listing front on-model photo (it.img, from eu-config.json).
     selectWb = function (key, scrollChip) {
       var it = byKey[key] || byKey[WD.fallback] || items[0];
       if (!it) return;
       current = it.key;
+      if (photo && it.img && photo.getAttribute('src') !== it.img) {
+        photo.src = it.img;
+        photo.alt = it.name + ' on model';
+      }
       if (cityEl) cityEl.textContent = it.city;
       if (datesEl) { datesEl.textContent = it.dates || ''; datesEl.hidden = !it.dates; }
       title.textContent = it.name;

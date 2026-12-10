@@ -9,154 +9,176 @@
    "city": "Stockholm",
    "name": "Stockholm Race Day Windbreaker",
    "price": "$68",
-   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/stockholm-race-day-windbreaker-eu"
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/stockholm-race-day-windbreaker-eu",
+   "photo": "wb-stockholm"
   },
   {
    "key": "frankfurt",
    "city": "Frankfurt",
    "name": "Frankfurt Race Day Windbreaker",
    "price": "$68",
-   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/frankfurt-race-day-windbreaker-eu"
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/frankfurt-race-day-windbreaker-eu",
+   "photo": "wb-frankfurt"
   },
   {
    "key": "paris-eiffel",
    "city": "Paris Eiffel",
    "name": "Paris Eiffel Race Day Windbreaker",
    "price": "$68",
-   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/paris-eiffel-race-day-windbreaker-eu"
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/paris-eiffel-race-day-windbreaker-eu",
+   "photo": "wb-paris-eiffel"
   },
   {
    "key": "gent",
    "city": "Gent",
    "name": "Gent Race Day Windbreaker",
    "price": "$68",
-   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/gent-race-day-windbreaker-eu"
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/gent-race-day-windbreaker-eu",
+   "photo": "wb-gent"
   },
   {
    "key": "manchester",
    "city": "Manchester",
    "name": "Manchester Race Day Windbreaker",
    "price": "$68",
-   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/manchester-race-day-windbreaker-eu"
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/manchester-race-day-windbreaker-eu",
+   "photo": "wb-manchester"
   },
   {
    "key": "amsterdam",
    "city": "Amsterdam",
    "name": "Amsterdam Race Day Windbreaker",
    "price": "$68",
-   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/amsterdam-race-day-windbreaker-eu"
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/amsterdam-race-day-windbreaker-eu",
+   "photo": "wb-amsterdam"
   },
   {
    "key": "verona",
    "city": "Verona",
    "name": "Verona Race Day Windbreaker",
    "price": "$68",
-   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/verona-race-day-windbreaker-eu"
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/verona-race-day-windbreaker-eu",
+   "photo": "wb-verona"
   },
   {
    "key": "toulouse",
    "city": "Toulouse",
    "name": "Toulouse Race Day Windbreaker",
    "price": "$68",
-   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/toulouse-race-day-windbreaker-eu"
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/toulouse-race-day-windbreaker-eu",
+   "photo": "wb-toulouse"
   },
   {
    "key": "vienna",
    "city": "Vienna",
    "name": "Vienna Race Day Windbreaker",
    "price": "$68",
-   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/vienna-race-day-windbreaker-eu"
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/vienna-race-day-windbreaker-eu",
+   "photo": "wb-vienna"
   },
   {
    "key": "mechelen",
    "city": "Mechelen",
    "name": "Mechelen Race Day Windbreaker",
    "price": "$68",
-   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/mechelen-race-day-windbreaker-eu"
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/mechelen-race-day-windbreaker-eu",
+   "photo": "wb-mechelen"
   },
   {
    "key": "glasgow",
    "city": "Glasgow",
    "name": "Glasgow Race Day Windbreaker",
    "price": "$68",
-   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/glasgow-race-day-windbreaker-eu"
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/glasgow-race-day-windbreaker-eu",
+   "photo": "wb-glasgow"
   },
   {
    "key": "madrid",
    "city": "Madrid",
    "name": "Madrid Race Day Windbreaker",
    "price": "$68",
-   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/madrid-race-day-windbreaker-eu"
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/madrid-race-day-windbreaker-eu",
+   "photo": "wb-madrid"
   },
   {
    "key": "copenhagen",
    "city": "Copenhagen",
    "name": "Copenhagen Race Day Windbreaker",
    "price": "$68",
-   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/copenhagen-race-day-windbreaker-eu"
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/copenhagen-race-day-windbreaker-eu",
+   "photo": "wb-copenhagen"
   },
   {
    "key": "rotterdam",
    "city": "Rotterdam",
    "name": "Rotterdam Race Day Windbreaker",
    "price": "$68",
-   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/rotterdam-race-day-windbreaker-eu"
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/rotterdam-race-day-windbreaker-eu",
+   "photo": "wb-rotterdam"
   },
   {
    "key": "warsaw",
    "city": "Warsaw",
    "name": "Warsaw Race Day Windbreaker",
    "price": "$68",
-   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/warsaw-race-day-windbreaker-eu"
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/warsaw-race-day-windbreaker-eu",
+   "photo": "wb-warsaw"
   },
   {
    "key": "paris-grand-palais",
    "city": "Paris Grand Palais",
    "name": "Paris Grand Palais Race Day Windbreaker",
    "price": "$68",
-   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/paris-grand-palais-race-day-windbreaker-eu"
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/paris-grand-palais-race-day-windbreaker-eu",
+   "photo": "wb-paris-grand-palais"
   },
   {
    "key": "cologne",
    "city": "Cologne",
    "name": "Cologne Race Day Windbreaker",
    "price": "$68",
-   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/cologne-race-day-windbreaker-eu"
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/cologne-race-day-windbreaker-eu",
+   "photo": "wb-cologne"
   },
   {
    "key": "malaga",
    "city": "Málaga",
    "name": "Málaga Race Day Windbreaker",
    "price": "$68",
-   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/malaga-race-day-windbreaker-eu"
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/malaga-race-day-windbreaker-eu",
+   "photo": "wb-malaga"
   },
   {
    "key": "london-olympia",
    "city": "London Olympia",
    "name": "London Olympia Race Day Windbreaker",
    "price": "$68",
-   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/london-olympia-race-day-windbreaker-eu"
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/london-olympia-race-day-windbreaker-eu",
+   "photo": "wb-london-olympia"
   },
   {
    "key": "lyon",
    "city": "Lyon",
    "name": "Lyon Race Day Windbreaker",
    "price": "$68",
-   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/lyon-race-day-windbreaker-eu"
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/lyon-race-day-windbreaker-eu",
+   "photo": "wb-lyon"
   },
   {
    "key": "cardiff",
    "city": "Cardiff",
    "name": "Cardiff Race Day Windbreaker",
    "price": "$68",
-   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/cardiff-race-day-windbreaker-eu"
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/cardiff-race-day-windbreaker-eu",
+   "photo": "wb-cardiff"
   },
   {
    "key": "rimini",
    "city": "Rimini",
    "name": "Rimini Race Day Windbreaker",
    "price": "$68",
-   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/rimini-race-day-windbreaker-eu"
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/rimini-race-day-windbreaker-eu",
+   "photo": "wb-rimini"
   },
   {
    "key": "europe-tour",
@@ -164,7 +186,8 @@
    "name": "Europe 26/27 Tour Windbreaker",
    "price": "$68",
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/europe-26-27-tour-windbreaker",
-   "datesLabel": "26/27 SEASON"
+   "datesLabel": "26/27 SEASON",
+   "photo": "wb-europe-tour"
   }
  ],
  "gear": [
@@ -483,9 +506,9 @@
  "windbreakerFallback": "europe-tour",
  "_wbFallback_note": "Windbreaker toggle module key used for calendar races (and ?race= preselect) that have no 'wb' of their own. When a city gets its own -eu windbreaker, add it to 'windbreakers' and set 'wb' on its calendar entry; the calendar link and chip then use it automatically.",
  "windbreakerThumbnail": {
-  "front": "london-olympia",
+  "front": "wb-stockholm",
   "back": "london-olympia-b",
-  "_note": "Fixed photo for the windbreaker toggle module (London Olympia EU on-model front). City chips never change the photo; they only change the city label, dates and Buy link."
+  "_note": "Initial (no-JS / first paint) photo for the windbreaker toggle module: the default chip's own listing front on-model photo (Stockholm, next upcoming race). Each chip and ?race= spotlight swaps to that windbreaker's own 'photo' (images/<photo>.webp, pulled from its Fourthwall -eu listing og:image / first gallery image). A windbreaker with no on-model photo of its own falls back to the Tour photo (wb-europe-tour), never another city's."
  },
  "copy": {
   "_note": "Site copy. Keep generic: no city list, no HYROX word, no HYRX in these phrases, no shipping or arrival claims.",
