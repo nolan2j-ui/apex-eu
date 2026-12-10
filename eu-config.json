@@ -5,11 +5,67 @@
  "usSite": "https://www.apexhybridco.com/?region=us",
  "windbreakers": [
   {
+   "key": "stockholm",
+   "city": "Stockholm",
+   "name": "Stockholm Race Day Windbreaker",
+   "price": "$68",
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/stockholm-race-day-windbreaker-eu"
+  },
+  {
+   "key": "frankfurt",
+   "city": "Frankfurt",
+   "name": "Frankfurt Race Day Windbreaker",
+   "price": "$68",
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/frankfurt-race-day-windbreaker-eu"
+  },
+  {
+   "key": "paris-eiffel",
+   "city": "Paris Eiffel",
+   "name": "Paris Eiffel Race Day Windbreaker",
+   "price": "$68",
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/paris-eiffel-race-day-windbreaker-eu"
+  },
+  {
+   "key": "gent",
+   "city": "Gent",
+   "name": "Gent Race Day Windbreaker",
+   "price": "$68",
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/gent-race-day-windbreaker-eu"
+  },
+  {
+   "key": "manchester",
+   "city": "Manchester",
+   "name": "Manchester Race Day Windbreaker",
+   "price": "$68",
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/manchester-race-day-windbreaker-eu"
+  },
+  {
    "key": "amsterdam",
    "city": "Amsterdam",
    "name": "Amsterdam Race Day Windbreaker",
    "price": "$68",
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/amsterdam-race-day-windbreaker-eu"
+  },
+  {
+   "key": "verona",
+   "city": "Verona",
+   "name": "Verona Race Day Windbreaker",
+   "price": "$68",
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/verona-race-day-windbreaker-eu"
+  },
+  {
+   "key": "toulouse",
+   "city": "Toulouse",
+   "name": "Toulouse Race Day Windbreaker",
+   "price": "$68",
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/toulouse-race-day-windbreaker-eu"
+  },
+  {
+   "key": "vienna",
+   "city": "Vienna",
+   "name": "Vienna Race Day Windbreaker",
+   "price": "$68",
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/vienna-race-day-windbreaker-eu"
   },
   {
    "key": "mechelen",
@@ -26,6 +82,20 @@
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/glasgow-race-day-windbreaker-eu"
   },
   {
+   "key": "madrid",
+   "city": "Madrid",
+   "name": "Madrid Race Day Windbreaker",
+   "price": "$68",
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/madrid-race-day-windbreaker-eu"
+  },
+  {
+   "key": "copenhagen",
+   "city": "Copenhagen",
+   "name": "Copenhagen Race Day Windbreaker",
+   "price": "$68",
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/copenhagen-race-day-windbreaker-eu"
+  },
+  {
    "key": "rotterdam",
    "city": "Rotterdam",
    "name": "Rotterdam Race Day Windbreaker",
@@ -33,11 +103,32 @@
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/rotterdam-race-day-windbreaker-eu"
   },
   {
+   "key": "warsaw",
+   "city": "Warsaw",
+   "name": "Warsaw Race Day Windbreaker",
+   "price": "$68",
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/warsaw-race-day-windbreaker-eu"
+  },
+  {
    "key": "paris-grand-palais",
    "city": "Paris Grand Palais",
    "name": "Paris Grand Palais Race Day Windbreaker",
    "price": "$68",
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/paris-grand-palais-race-day-windbreaker-eu"
+  },
+  {
+   "key": "cologne",
+   "city": "Cologne",
+   "name": "Cologne Race Day Windbreaker",
+   "price": "$68",
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/cologne-race-day-windbreaker-eu"
+  },
+  {
+   "key": "malaga",
+   "city": "Málaga",
+   "name": "Málaga Race Day Windbreaker",
+   "price": "$68",
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/malaga-race-day-windbreaker-eu"
   },
   {
    "key": "london-olympia",
@@ -52,6 +143,20 @@
    "name": "Lyon Race Day Windbreaker",
    "price": "$68",
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/lyon-race-day-windbreaker-eu"
+  },
+  {
+   "key": "cardiff",
+   "city": "Cardiff",
+   "name": "Cardiff Race Day Windbreaker",
+   "price": "$68",
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/cardiff-race-day-windbreaker-eu"
+  },
+  {
+   "key": "rimini",
+   "city": "Rimini",
+   "name": "Rimini Race Day Windbreaker",
+   "price": "$68",
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/rimini-race-day-windbreaker-eu"
   },
   {
    "key": "europe-tour",
@@ -127,28 +232,35 @@
    "country": "Sweden",
    "dates": "10–13 Dec 2026",
    "slug": "stockholm",
-   "product": "europe-tour"
+   "product": "europe-tour",
+   "wb": "stockholm"
   },
   {
    "city": "Frankfurt",
    "country": "Germany",
    "dates": "10–13 Dec 2026",
    "slug": "frankfurt",
-   "product": "europe-tour"
+   "product": "europe-tour",
+   "wb": "frankfurt"
   },
   {
    "city": "Paris",
    "country": "France",
    "dates": "12–20 Dec 2026",
    "slug": "paris",
-   "product": "europe-tour"
+   "product": "europe-tour",
+   "wb": "paris-eiffel",
+   "aliases": [
+    "paris-eiffel"
+   ]
   },
   {
    "city": "Gent",
    "country": "Belgium",
    "dates": "17–20 Dec 2026",
    "slug": "gent",
-   "product": "1km-split"
+   "product": "1km-split",
+   "wb": "gent"
   },
   {
    "city": "Helsinki",
@@ -162,7 +274,8 @@
    "country": "United Kingdom",
    "dates": "20–31 Jan 2027",
    "slug": "manchester",
-   "product": "1km-split"
+   "product": "1km-split",
+   "wb": "manchester"
   },
   {
    "city": "Amsterdam",
@@ -177,14 +290,16 @@
    "country": "Italy",
    "dates": "28–31 Jan 2027",
    "slug": "verona",
-   "product": "1km-split"
+   "product": "1km-split",
+   "wb": "verona"
   },
   {
    "city": "Toulouse",
    "country": "France",
    "dates": "3–7 Feb 2027",
    "slug": "toulouse",
-   "product": "1km-split"
+   "product": "1km-split",
+   "wb": "toulouse"
   },
   {
    "city": "Bilbao",
@@ -212,7 +327,8 @@
    "country": "Austria",
    "dates": "19–21 Feb 2027",
    "slug": "vienna",
-   "product": "1km-split"
+   "product": "1km-split",
+   "wb": "vienna"
   },
   {
    "city": "Mechelen",
@@ -235,14 +351,16 @@
    "country": "Spain",
    "dates": "17–21 Mar 2027",
    "slug": "madrid",
-   "product": "1km-split"
+   "product": "1km-split",
+   "wb": "madrid"
   },
   {
    "city": "Copenhagen",
    "country": "Denmark",
    "dates": "25–28 Mar 2027",
    "slug": "copenhagen",
-   "product": "1km-split"
+   "product": "1km-split",
+   "wb": "copenhagen"
   },
   {
    "city": "Rotterdam",
@@ -264,7 +382,8 @@
    "country": "Poland",
    "dates": "7–11 Apr 2027",
    "slug": "warsaw",
-   "product": "1km-split"
+   "product": "1km-split",
+   "wb": "warsaw"
   },
   {
    "city": "Paris Grand Palais",
@@ -279,14 +398,16 @@
    "country": "Germany",
    "dates": "8–11 Apr 2027",
    "slug": "cologne",
-   "product": "1km-split"
+   "product": "1km-split",
+   "wb": "cologne"
   },
   {
    "city": "Málaga",
    "country": "Spain",
    "dates": "15–18 Apr 2027",
    "slug": "malaga",
-   "product": "1km-split"
+   "product": "1km-split",
+   "wb": "malaga"
   },
   {
    "city": "Helsinki",
@@ -326,14 +447,16 @@
    "country": "United Kingdom",
    "dates": "20–29 May 2027",
    "slug": "cardiff",
-   "product": "1km-split"
+   "product": "1km-split",
+   "wb": "cardiff"
   },
   {
    "city": "Rimini",
    "country": "Italy",
    "dates": "27–30 May 2027",
    "slug": "rimini",
-   "product": "1km-split"
+   "product": "1km-split",
+   "wb": "rimini"
   },
   {
    "city": "Riga",
