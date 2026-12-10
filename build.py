@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds index.html + sitemap.xml from eu-config.json (single source of truth for Buy URLs, calendar, prices).
 Usage: python3 build.py"""
-import json, html, datetime
+import json, html, datetime, os
 C = json.load(open('eu-config.json', encoding='utf-8'))
 e = html.escape
 IMG_V = '?v=20261209eu2'  # bump when card photos change (GitHub Pages caches images 10 min)
@@ -34,15 +34,36 @@ def card(p, wb=False, lazy=True):
             </div>
           </article>'''
 
-wb_cards = ''.join(card(p, wb=True, lazy=(i > 1)) for i, p in enumerate(C['windbreakers']))
-chips = ''.join(f'<button type="button" data-target="wb-{p["key"]}" aria-pressed="{"true" if i==0 else "false"}">{e(p["city"])}</button>' for i, p in enumerate(C['windbreakers']))
+wb_keys = [p['key'] for p in C['windbreakers']]
+FALLBACK = C.get('windbreakerFallback', 'europe-tour')
+assert FALLBACK in wb_keys, 'windbreakerFallback must be a windbreaker key'
+
+def race_wb(r):
+    return r['wb'] if r.get('wb') in wb_keys else FALLBACK
+
+# windbreaker toggle module data: ONE fixed photo (London Olympia EU on-model front); chips change city label, dates and Buy link only
+THUMB = C.get('windbreakerThumbnail', {})
+thumb_front = f"images/{THUMB.get('front', 'london-olympia')}.webp{IMG_V}"
+dates_by_wb = {}
+for r in C['calendar']:
+    if race_wb(r) != FALLBACK or r.get('wb') == FALLBACK: dates_by_wb.setdefault(race_wb(r), []).append(r['dates'])
+wb_items = [{'key': p['key'], 'city': p['city'], 'name': p['name'], 'price': p['price'], 'buy': p['buy'],
+             'dates': ' · '.join(dates_by_wb.get(p['key'], []))} for p in C['windbreakers']]
+race_map = {}
+for r in C['calendar']:
+    for slug in [r['slug']] + r.get('aliases', []):
+        race_map[slug] = race_wb(r)
+wbdata = json.dumps({'items': wb_items, 'raceMap': race_map, 'fallback': FALLBACK}, ensure_ascii=False).replace('</', '<\\/')
+first = wb_items[0]
+chips = ''.join(f'<button type="button" data-wb="{e(p["key"])}" aria-pressed="false">{e(p["city"])}</button>' for p in C['windbreakers'])
 gear_cards = ''.join(card(p) for p in C['gear'])
 cal = ''
 for r in C['calendar']:
-    s, en = iso_range(r['dates']); wb = r.get('wb')
-    tag = f'<em><a href="#wb-{wb}" data-target="wb-{wb}">City windbreaker</a></em>' if wb else ''
+    s, en = iso_range(r['dates']); own = r.get('wb') in wb_keys
+    wb = r['wb'] if own else FALLBACK
+    tag = f'<em><a href="#eu-windbreakers" data-wb="{e(wb)}">{"City windbreaker" if own else "Tour windbreaker"}</a></em>'
     cal += f'''
-          <li class="Cal__item{' Cal__item--wb' if wb else ''}" id="race-{r['slug']}" data-start="{s}" data-end="{en}"><small>{e(r['country'])}</small><strong>{e(r['city'])}</strong><span>{e(r['dates'])}</span>{tag}</li>'''
+          <li class="Cal__item{' Cal__item--wb' if own else ''}" id="race-{r['slug']}" data-start="{s}" data-end="{en}" data-wb="{e(wb)}"><small>{e(r['country'])}</small><strong>{e(r['city'])}</strong><span>{e(r['dates'])}</span>{tag}</li>'''
 
 FAST = C.get('canBeMadeInEurope', {})
 def fast_row(exclude=None, cls=''):
@@ -58,9 +79,13 @@ prod = {p['key']: dict(p, group='wb') for p in C['windbreakers']}
 prod.update({p['key']: dict(p, group='gear') for p in C['gear']})
 races = {}
 for r in C['calendar']:
-    p = prod[r['product']]
+    # spotlight shows the race's own -eu windbreaker when it has one ('wb'); otherwise its 'product'
+    p = prod[race_wb(r)] if r.get('wb') in wb_keys else prod[r['product']]
+    # one fixed thumbnail (London Olympia EU on-model front) for every windbreaker spotlight
+    img_key = THUMB.get('front', 'london-olympia') if p.get('group') == 'wb' else p['key']
+    if not os.path.exists(f"images/{img_key}.webp"): img_key = THUMB.get('front', 'london-olympia')
     entry = {'city': r['city'], 'dates': r['dates'], 'name': p['name'], 'kind': p.get('kind', 'Windbreaker'),
-             'price': p['price'], 'img': f"images/{p['key']}.webp{IMG_V}", 'buy': p['buy'], 'fast': fast_row(exclude=p['key'], cls=' Fast--spot'), 'cal': r['slug']}
+             'price': p['price'], 'img': f"images/{img_key}.webp{IMG_V}", 'buy': p['buy'], 'fast': fast_row(exclude=p['key'], cls=' Fast--spot'), 'cal': r['slug']}
     for slug in [r['slug']] + r.get('aliases', []):
         races[slug] = entry
 racedata = json.dumps(races, ensure_ascii=False).replace('</', '<\\/')
@@ -69,7 +94,7 @@ LOGO = '<span class="Wordmark__logo" aria-hidden="true"><svg width="20" height="
 TITLE = 'Apex Hybrid Co EU | Race Day Windbreakers and Race Gear for Europe'
 DESC = 'Apex Hybrid Co for Europe: city Race Day Windbreakers for London, Paris, Frankfurt and Stockholm, plus tees and hoodies for hybrid racing. EU VAT and duties included at checkout.'
 US = e(C['usSite']); ALL = e(C['shopAllEU'])
-SPOT_JS = """(function(){function spot(){try{var r=new URLSearchParams(location.search).get('race');if(!r)return;r=r.toLowerCase().replace(/[^a-z0-9-]/g,'');var d=JSON.parse(document.getElementById('raceData').textContent)[r];if(!d)return;var s=document.getElementById('raceSpot');s.innerHTML='<div class="Wrap Spot__in"><a class="Spot__img" href="'+d.buy+'"><img src="'+d.img+'" alt="'+d.name+' on model" width="800" height="1067" decoding="async"></a><div class="Spot__txt"><p class="Eyebrow">Racing '+d.city+' &middot; '+d.dates+'</p><h2>'+d.name+'</h2><p class="Price">'+d.price+'</p><small class="CurNote">Charged in your local currency at checkout</small><a class="Btn Btn--cobalt Btn--lg" href="'+d.buy+'">Buy</a></div></div><div class="Wrap">'+(d.fast||'')+'</div>';s.hidden=false;document.documentElement.classList.add('has-race');var li=document.getElementById('race-'+(d.cal||r));if(li)li.classList.add('Cal__item--pick');}catch(_){}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',spot);else spot();})();"""
+SPOT_JS = """(function(){function spot(){try{var r=new URLSearchParams(location.search).get('race');if(!r)return;r=r.toLowerCase().replace(/[^a-z0-9-]/g,'');var d=JSON.parse(document.getElementById('raceData').textContent)[r];if(!d)return;var s=document.getElementById('raceSpot');s.innerHTML='<div class="Wrap Spot__in"><a class="Spot__img" href="'+d.buy+'"><img src="'+d.img+'" alt="'+d.name+' on model" width="800" height="1067" decoding="async"></a><div class="Spot__txt"><p class="Eyebrow">Racing '+d.city+' &middot; '+d.dates+'</p><h2>'+d.name+'</h2><p class="Price">'+d.price+'</p><small class="CurNote">Charged in your local currency at checkout</small><a class="Btn Btn--cobalt Btn--lg" href="'+d.buy+'">Buy</a></div></div><div class="Wrap">'+(d.fast||'')+'</div>';s.hidden=false;document.documentElement.classList.add('has-race');var li=document.getElementById('race-'+(d.cal||r));if(li)li.classList.add('Cal__item--pick');if(window.apexUtmUrl){var fl=s.querySelectorAll('a[href*="fourthwall.com"]');for(var k=0;k<fl.length;k++)fl[k].href=window.apexUtmUrl(fl[k].href);}}catch(_){}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',spot);else spot();})();"""
 
 HEAD = f'''<!doctype html>
 <html lang="en-150">
@@ -91,7 +116,7 @@ HEAD = f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="eu.css?v=20261209e">
+<link rel="stylesheet" href="eu.css?v=20261209eu3">
 </head>
 <body id="top">
   <header class="SiteHead">
@@ -129,9 +154,23 @@ BODY = f'''
           <h2>EU city windbreakers.</h2>
           <p>Pick your race city. Every Buy button checks out through our Fourthwall store.</p>
         </div>
-        <div class="Chips" role="group" aria-label="Choose a city">{chips}</div>
-        <div class="EUGrid" id="wbGrid">{wb_cards}
+        <div class="Wb" id="wbModule">
+          <div class="Wb__media">
+            <div class="Wb__photo" id="wbPhoto">
+              <img class="Wb__img" id="wbFront" src="{thumb_front}" alt="London Olympia Race Day Windbreaker on model" width="800" height="1067" decoding="async">
+            </div>
+            <div class="Wb__chips" id="wbChips" role="group" aria-label="Choose a city">{chips}</div>
+          </div>
+          <div class="Wb__txt">
+            <p class="Eyebrow" id="wbCity">{e(first['city'])}</p>
+            <h3 id="wbTitle">{e(first['name'])}</h3>
+            <p class="Wb__dates" id="wbDates">{e(first['dates'])}</p>
+            <p class="Price" id="wbPrice">{e(first['price'])}</p>
+            <small class="CurNote">Charged in your local currency at checkout</small>
+            <a class="Btn Btn--cobalt Btn--lg Wb__buy" id="wbBuy" href="{e(first['buy'])}">Buy</a>
+          </div>
         </div>
+        <script type="application/json" id="wbData">{wbdata}</script>
         {fast_row()}
       </div>
     </section>
@@ -193,7 +232,7 @@ BODY = f'''
     <div class="Wrap Fine">Apex Hybrid Co is an independent athletic brand for hybrid racing and recovery. Not affiliated with or endorsed by HYROX World GmbH. HYROX is a registered trademark of its owner. Secure checkout and fulfillment by Fourthwall.</div>
   </footer>
 <script src="utm.js?v=20261209eu"></script>
-<script src="eu.js?v=20261209b" defer></script>
+<script src="eu.js?v=20261209c" defer></script>
 <script data-goatcounter="https://apexhybridco.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

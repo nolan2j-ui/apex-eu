@@ -5,11 +5,39 @@
  "usSite": "https://www.apexhybridco.com/?region=us",
  "windbreakers": [
   {
-   "key": "london",
-   "city": "London",
-   "name": "London Race Day Windbreaker",
+   "key": "amsterdam",
+   "city": "Amsterdam",
+   "name": "Amsterdam Race Day Windbreaker",
    "price": "$68",
-   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/london-race-day-windbreaker-eu"
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/amsterdam-race-day-windbreaker-eu"
+  },
+  {
+   "key": "mechelen",
+   "city": "Mechelen",
+   "name": "Mechelen Race Day Windbreaker",
+   "price": "$68",
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/mechelen-race-day-windbreaker-eu"
+  },
+  {
+   "key": "glasgow",
+   "city": "Glasgow",
+   "name": "Glasgow Race Day Windbreaker",
+   "price": "$68",
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/glasgow-race-day-windbreaker-eu"
+  },
+  {
+   "key": "rotterdam",
+   "city": "Rotterdam",
+   "name": "Rotterdam Race Day Windbreaker",
+   "price": "$68",
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/rotterdam-race-day-windbreaker-eu"
+  },
+  {
+   "key": "paris-grand-palais",
+   "city": "Paris Grand Palais",
+   "name": "Paris Grand Palais Race Day Windbreaker",
+   "price": "$68",
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/paris-grand-palais-race-day-windbreaker-eu"
   },
   {
    "key": "london-olympia",
@@ -19,25 +47,11 @@
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/london-olympia-race-day-windbreaker-eu"
   },
   {
-   "key": "paris",
-   "city": "Paris",
-   "name": "Paris Race Day Windbreaker",
+   "key": "lyon",
+   "city": "Lyon",
+   "name": "Lyon Race Day Windbreaker",
    "price": "$68",
-   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/paris-race-day-windbreaker-eu"
-  },
-  {
-   "key": "frankfurt",
-   "city": "Frankfurt",
-   "name": "Frankfurt Race Day Windbreaker",
-   "price": "$68",
-   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/frankfurt-race-day-windbreaker-eu"
-  },
-  {
-   "key": "stockholm",
-   "city": "Stockholm",
-   "name": "Stockholm Race Day Windbreaker",
-   "price": "$68",
-   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/stockholm-race-day-windbreaker-eu"
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/lyon-race-day-windbreaker-eu"
   },
   {
    "key": "europe-tour",
@@ -111,25 +125,22 @@
    "city": "Stockholm",
    "country": "Sweden",
    "dates": "10–13 Dec 2026",
-   "wb": "stockholm",
    "slug": "stockholm",
-   "product": "stockholm"
+   "product": "europe-tour"
   },
   {
    "city": "Frankfurt",
    "country": "Germany",
    "dates": "10–13 Dec 2026",
-   "wb": "frankfurt",
    "slug": "frankfurt",
-   "product": "frankfurt"
+   "product": "europe-tour"
   },
   {
    "city": "Paris",
    "country": "France",
    "dates": "12–20 Dec 2026",
-   "wb": "paris",
    "slug": "paris",
-   "product": "paris"
+   "product": "europe-tour"
   },
   {
    "city": "Gent",
@@ -157,7 +168,8 @@
    "country": "Netherlands",
    "dates": "22–31 Jan 2027",
    "slug": "amsterdam",
-   "product": "1km-split"
+   "product": "1km-split",
+   "wb": "amsterdam"
   },
   {
    "city": "Verona",
@@ -206,14 +218,16 @@
    "country": "Belgium",
    "dates": "3–7 Mar 2027",
    "slug": "mechelen",
-   "product": "1km-split"
+   "product": "1km-split",
+   "wb": "mechelen"
   },
   {
    "city": "Glasgow",
    "country": "United Kingdom",
    "dates": "10–14 Mar 2027",
    "slug": "glasgow",
-   "product": "1km-split"
+   "product": "1km-split",
+   "wb": "glasgow"
   },
   {
    "city": "Madrid",
@@ -234,7 +248,8 @@
    "country": "Netherlands",
    "dates": "1–4 Apr 2027",
    "slug": "rotterdam",
-   "product": "1km-split"
+   "product": "1km-split",
+   "wb": "rotterdam"
   },
   {
    "city": "Bari",
@@ -254,9 +269,9 @@
    "city": "Paris Grand Palais",
    "country": "France",
    "dates": "8–12 Apr 2027",
-   "wb": "paris",
+   "wb": "paris-grand-palais",
    "slug": "paris-grand-palais",
-   "product": "paris"
+   "product": "paris-grand-palais"
   },
   {
    "city": "Cologne",
@@ -302,7 +317,8 @@
    "country": "France",
    "dates": "12–16 May 2027",
    "slug": "lyon",
-   "product": "1km-split"
+   "product": "1km-split",
+   "wb": "lyon"
   },
   {
    "city": "Cardiff",
@@ -329,15 +345,22 @@
  "defaultRaceProduct": "1km-split",
  "_race_note": "?race=<slug> opens a spotlight (photo, price, Buy) for 'product' (a windbreaker or gear key). Cities without a city windbreaker use defaultRaceProduct; change per race via the 'product' field.",
  "canBeMadeInEurope": {
-  "_readme": "Row under the windbreaker Buy block. enabled=false hides it everywhere. Items are keys from 'gear' (published Comfort Colors 1717 tees). Wording must stay 'Can be made in Europe': Fourthwall picks the print facility, so never promise EU shipping or race-day arrival. Add the EU hoodie/shorts here only after Nolan OKs Frito's EU drafts and they are published.",
+  "_readme": "Tee row under the windbreaker module and in the ?race spotlight. enabled=false hides it everywhere. Items are keys from 'gear' (published Comfort Colors 1717 tees). Keep the label neutral ('Tees') with no made-in or ships-from claims. Add the EU hoodie/shorts here only after Nolan OKs Frito's EU drafts and they are published.",
   "enabled": true,
-  "label": "Can be made in Europe",
-  "note": "Fourthwall picks the print facility.",
+  "label": "Tees",
+  "note": "",
   "items": [
    "1km-split",
    "zero-excuses",
    "erg-tee",
    "run-station-repeat-tee"
   ]
+ },
+ "windbreakerFallback": "europe-tour",
+ "_wbFallback_note": "Windbreaker toggle module key used for calendar races (and ?race= preselect) that have no 'wb' of their own. When a city gets its own -eu windbreaker, add it to 'windbreakers' and set 'wb' on its calendar entry; the calendar link and chip then use it automatically.",
+ "windbreakerThumbnail": {
+  "front": "london-olympia",
+  "back": "london-olympia-b",
+  "_note": "Fixed photo for the windbreaker toggle module (London Olympia EU on-model front). City chips never change the photo; they only change the city label, dates and Buy link."
  }
 }

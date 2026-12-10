@@ -1,22 +1,65 @@
 (function () {
-  var chips = document.querySelectorAll('.Chips button');
-  var hlTimer;
-  function focusCity(id) {
-    var card = document.getElementById(id);
-    if (!card) return;
-    chips.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-target') === id ? 'true' : 'false'); });
-    document.querySelectorAll('.Card.is-hl').forEach(function (c) { c.classList.remove('is-hl'); });
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center', inline: 'nearest' });
-    card.classList.add('is-hl');
-    clearTimeout(hlTimer);
-    hlTimer = setTimeout(function () { card.classList.remove('is-hl'); }, 2600);
+  // Windbreaker toggle module: one model photo + city chips (data from eu-config.json via #wbData).
+  var wbBox = document.getElementById('wbModule'), wbDataEl = document.getElementById('wbData');
+  var selectWb = function () {};
+  if (wbBox && wbDataEl) {
+    var WD = JSON.parse(wbDataEl.textContent), items = WD.items || [];
+    var byKey = {}; items.forEach(function (it) { byKey[it.key] = it; });
+    var chipsEl = document.getElementById('wbChips');
+    var title = document.getElementById('wbTitle'), price = document.getElementById('wbPrice'), buy = document.getElementById('wbBuy');
+    var cityEl = document.getElementById('wbCity'), datesEl = document.getElementById('wbDates');
+    var current = null;
+    function utm(u) { return window.apexUtmUrl ? window.apexUtmUrl(u) : u; }
+    // One fixed photo: chips only change the city label, dates, title, price and Buy link.
+    selectWb = function (key, scrollChip) {
+      var it = byKey[key] || byKey[WD.fallback] || items[0];
+      if (!it) return;
+      current = it.key;
+      if (cityEl) cityEl.textContent = it.city;
+      if (datesEl) { datesEl.textContent = it.dates || ''; datesEl.hidden = !it.dates; }
+      title.textContent = it.name;
+      price.textContent = it.price;
+      buy.href = utm(it.buy);
+      buy.setAttribute('aria-label', 'Buy ' + it.name);
+      var btns = chipsEl.querySelectorAll('button');
+      for (var i = 0; i < btns.length; i++) {
+        var on = btns[i].getAttribute('data-wb') === it.key;
+        btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+        if (on && scrollChip && chipsEl.scrollWidth > chipsEl.clientWidth) {
+          chipsEl.scrollTo({ left: btns[i].offsetLeft - (chipsEl.clientWidth - btns[i].offsetWidth) / 2, behavior: 'smooth' });
+        }
+      }
+    };
+    chipsEl.addEventListener('click', function (ev) {
+      var b = ev.target.closest('button[data-wb]');
+      if (b) selectWb(b.getAttribute('data-wb'), false);
+    });
+    // Initial chip: ?race=<slug> -> that race's windbreaker; else #wb-<key>; else next upcoming race's windbreaker.
+    var initial = null;
+    try {
+      var r = (new URLSearchParams(location.search).get('race') || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
+      if (r && WD.raceMap[r]) initial = WD.raceMap[r];
+    } catch (_) {}
+    var h = (location.hash || '').replace(/^#/, '');
+    if (!initial && /^wb-/.test(h) && byKey[h.slice(3)]) initial = h.slice(3);
+    if (!initial) {
+      var d = new Date(), today = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+      var lis = document.querySelectorAll('#calRail .Cal__item');
+      for (var j = 0; j < lis.length; j++) {
+        if (lis[j].getAttribute('data-end') >= today) { initial = lis[j].getAttribute('data-wb'); break; }
+      }
+    }
+    selectWb(initial || WD.fallback, true);
   }
+
+  // Calendar "windbreaker" links: select that chip in the module, then scroll to the module.
   document.addEventListener('click', function (ev) {
-    var t = ev.target.closest('[data-target]');
+    var t = ev.target.closest('a[data-wb]');
     if (!t) return;
     ev.preventDefault();
-    focusCity(t.getAttribute('data-target'));
+    selectWb(t.getAttribute('data-wb'), true);
+    var mod = document.getElementById('eu-windbreakers');
+    if (mod) mod.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   });
 
   // Race calendar: hide finished races, flag races on this week, scroll buttons.
