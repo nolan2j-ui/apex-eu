@@ -1,0 +1,200 @@
+#!/usr/bin/env python3
+"""Builds index.html + sitemap.xml from eu-config.json (single source of truth for Buy URLs, calendar, prices).
+Usage: python3 build.py"""
+import json, html, datetime
+C = json.load(open('eu-config.json', encoding='utf-8'))
+e = html.escape
+MON = {m: i for i, m in enumerate(['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], 1)}
+
+def iso_range(s):
+    a, b = s.split('–'); y = int(b.split()[-1])
+    bd, bm = int(b.split()[0]), MON[b.split()[1]]
+    ap = a.split(); ad = int(ap[0]); am = MON[ap[1]] if len(ap) > 1 else bm
+    return datetime.date(y, am, ad).isoformat(), datetime.date(y, bm, bd).isoformat()
+
+def card(p, wb=False, lazy=True):
+    k = p['key']; pid = ('wb-' if wb else 'gear-') + k
+    load = ' loading="lazy" decoding="async"' if lazy else ' decoding="async"'
+    alt = e(p['name'] + (' ' + p['kind'].lower() if p.get('kind') else '')) + ' on model'
+    kind = '<p class="Card__kind">' + e(p['kind']) + '</p>' if p.get('kind') else ''
+    b = e(p['buy'])
+    return f'''
+          <article class="Card" id="{pid}">
+            <div class="Card__media"><a class="Card__hit" href="{b}" aria-label="{e(p['name'])}">
+              <img class="Card__img" src="images/{k}.webp" alt="{alt}" width="800" height="1067"{load}>
+              <img class="Card__img Card__img--b" src="images/{k}-b.webp" alt="{e(p['name'])} back view on model" width="800" height="1067" loading="lazy" decoding="async">
+            </a></div>
+            <div class="Card__body">
+              {kind}
+              <h3><a href="{b}">{e(p['name'])}</a></h3>
+              <p class="Price">{e(p['price'])}</p>
+              <small class="CurNote">Charged in your local currency at checkout</small>
+              <a class="Btn Btn--cobalt Card__buy" href="{b}" aria-label="Buy {e(p['name'])}">Buy</a>
+            </div>
+          </article>'''
+
+wb_cards = ''.join(card(p, wb=True, lazy=(i > 1)) for i, p in enumerate(C['windbreakers']))
+chips = ''.join(f'<button type="button" data-target="wb-{p["key"]}" aria-pressed="{"true" if i==0 else "false"}">{e(p["city"])}</button>' for i, p in enumerate(C['windbreakers']))
+gear_cards = ''.join(card(p) for p in C['gear'])
+cal = ''
+for r in C['calendar']:
+    s, en = iso_range(r['dates']); wb = r.get('wb')
+    tag = f'<em><a href="#wb-{wb}" data-target="wb-{wb}">City windbreaker</a></em>' if wb else ''
+    cal += f'''
+          <li class="Cal__item{' Cal__item--wb' if wb else ''}" id="race-{r['slug']}" data-start="{s}" data-end="{en}"><small>{e(r['country'])}</small><strong>{e(r['city'])}</strong><span>{e(r['dates'])}</span>{tag}</li>'''
+
+# spotlight data for ?race=<slug>
+prod = {p['key']: dict(p, group='wb') for p in C['windbreakers']}
+prod.update({p['key']: dict(p, group='gear') for p in C['gear']})
+races = {}
+for r in C['calendar']:
+    p = prod[r['product']]
+    races[r['slug']] = {'city': r['city'], 'dates': r['dates'], 'name': p['name'], 'kind': p.get('kind', 'Windbreaker'),
+                        'price': p['price'], 'img': f"images/{p['key']}.webp", 'buy': p['buy']}
+racedata = json.dumps(races, ensure_ascii=False).replace('</', '<\\/')
+
+LOGO = '<span class="Wordmark__logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.5L21 20.5H16.6L12 11.2L7.4 20.5H3L12 2.5Z" fill="#FFFFFF"/><path d="M8.8 15.8H15.2L16.7 18.8H7.3L8.8 15.8Z" fill="#0066ff"/></svg></span><span class="Wordmark__text"><strong>Apex</strong><span>Hybrid Co</span></span>'
+TITLE = 'Apex Hybrid Co EU | Race Day Windbreakers and Race Gear for Europe'
+DESC = 'Apex Hybrid Co for Europe: city Race Day Windbreakers for London, Paris, Frankfurt and Stockholm, plus tees and hoodies for hybrid racing. EU VAT and duties included at checkout.'
+US = e(C['usSite']); ALL = e(C['shopAllEU'])
+SPOT_JS = """(function(){try{var r=new URLSearchParams(location.search).get('race');if(!r)return;r=r.toLowerCase().replace(/[^a-z0-9-]/g,'');var d=JSON.parse(document.getElementById('raceData').textContent)[r];if(!d)return;var s=document.getElementById('raceSpot');s.innerHTML='<div class="Wrap Spot__in"><a class="Spot__img" href="'+d.buy+'"><img src="'+d.img+'" alt="'+d.name+' on model" width="800" height="1067" decoding="async"></a><div class="Spot__txt"><p class="Eyebrow">Racing '+d.city+' &middot; '+d.dates+'</p><h2>'+d.name+'</h2><p class="Price">'+d.price+'</p><small class="CurNote">Charged in your local currency at checkout</small><a class="Btn Btn--cobalt Btn--lg" href="'+d.buy+'">Buy</a></div></div>';s.hidden=false;document.documentElement.classList.add('has-race');var li=document.getElementById('race-'+r);if(li)li.classList.add('Cal__item--pick');}catch(_){}})();"""
+
+HEAD = f'''<!doctype html>
+<html lang="en-150">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(TITLE)}</title>
+<meta name="description" content="{e(DESC)}">
+<link rel="canonical" href="https://eu.apexhybridco.com/">
+<link rel="alternate" hreflang="en-US" href="https://www.apexhybridco.com/">
+<link rel="alternate" hreflang="en-150" href="https://eu.apexhybridco.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Apex Hybrid Co">
+<meta property="og:title" content="{e(TITLE)}">
+<meta property="og:description" content="{e(DESC)}">
+<meta property="og:url" content="https://eu.apexhybridco.com/">
+<meta property="og:image" content="https://eu.apexhybridco.com/images/london.webp">
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eu.css?v=20261209d">
+</head>
+<body id="top">
+  <header class="SiteHead">
+    <div class="Wrap SiteHead__row">
+      <div class="Brand">
+        <a class="Wordmark" href="/" aria-label="Apex Hybrid Co EU home">{LOGO}</a>
+        <span class="EUTag" aria-label="EU store">EU</span>
+      </div>
+      <a class="USLink" href="{US}">Shop US site &rarr;</a>
+    </div>
+  </header>
+  <section class="Spot" id="raceSpot" aria-label="Your race" hidden></section>
+  <script type="application/json" id="raceData">{racedata}</script>
+  <script>{SPOT_JS}</script>
+'''
+BODY = f'''
+  <main>
+    <section class="EUHero">
+      <div class="Wrap EUHero__in">
+        <p class="Eyebrow">Apex Hybrid Co Europe · 2026 / 2027 Season</p>
+        <h1>Built for Europe's race season</h1>
+        <p class="Dek">HYROX race gear for European athletes: city Race Day Windbreakers for London, Paris, Frankfurt and Stockholm, plus race tees and hoodies for every start line.</p>
+        <div class="EUHero__cta">
+          <a class="Btn Btn--cobalt Btn--lg" href="{ALL}">Shop all EU gear</a>
+          <a class="Btn Btn--ghost Btn--lg" href="#eu-windbreakers">City windbreakers</a>
+          <a class="Btn Btn--ghost Btn--lg" href="#eu-calendar">Race calendar</a>
+        </div>
+        <ul class="EUHero__notes"><li>EU VAT and duties included at checkout</li><li>Charged in your local currency</li><li>Made to order</li></ul>
+      </div>
+    </section>
+
+    <section class="Sec Sec--dark" id="eu-windbreakers" aria-label="EU Race Day Windbreakers">
+      <div class="Wrap">
+        <div class="SectionHead">
+          <h2>EU city windbreakers.</h2>
+          <p>Pick your race city. Every Buy button checks out through our Fourthwall store.</p>
+        </div>
+        <div class="Chips" role="group" aria-label="Choose a city">{chips}</div>
+        <div class="EUGrid" id="wbGrid">{wb_cards}
+        </div>
+      </div>
+    </section>
+
+    <section class="Sec Cal" id="eu-calendar" aria-label="EU race calendar">
+      <div class="Wrap">
+        <div class="SectionHead">
+          <h2>EU race calendar.</h2>
+          <div class="Cal__tools"><button type="button" id="calPrev" aria-label="Earlier races">&larr;</button><button type="button" id="calNext" aria-label="Later races">&rarr;</button></div>
+        </div>
+        <ol class="Cal__rail" id="calRail">{cal}
+        </ol>
+        <p class="Cal__src">Upcoming HYROX races in Europe and the UK, from the official race finder: <a href="https://hyrox.com/find-my-race/">hyrox.com/find-my-race</a>. Dates can move, so confirm on the event page.</p>
+      </div>
+    </section>
+
+    <section class="Sec More" id="more-gear" aria-label="More gear">
+      <div class="Wrap">
+        <div class="SectionHead">
+          <h2>More gear.</h2>
+          <p>Race tees and hoodies that fit any start line.</p>
+        </div>
+        <div class="EUGrid">{gear_cards}
+        </div>
+        <div class="More__cta"><a class="Btn Btn--cobalt Btn--lg" href="{ALL}">Shop all EU gear</a></div>
+      </div>
+    </section>
+
+    <section class="Ship" aria-label="Shipping and fit">
+      <div class="Wrap Ship__in">
+        <div>
+          <strong>Ships to the EU</strong>
+          <p>EU VAT and duties included at checkout. UK orders may owe duty on delivery.</p>
+        </div>
+        <div class="Ship__links">
+          <a class="Btn Btn--ghost" href="https://www.apexhybridco.com/size-guide.html">Size guide</a>
+          <a class="Btn Btn--ghost" href="https://www.apexhybridco.com/shipping.html">Shipping details</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="SiteFooter">
+    <div class="Wrap FootGrid">
+      <div>
+        <a class="Wordmark" href="/" aria-label="Apex Hybrid Co EU home">{LOGO}</a>
+        <p>Apex Hybrid Co Europe</p>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <a class="FootLink" href="https://www.instagram.com/apexhybridofficial/">Instagram @apexhybridofficial</a>
+      </div>
+      <div>
+        <h4>Main site</h4>
+        <a class="FootLink" href="https://www.apexhybridco.com/">apexhybridco.com</a>
+        <a class="FootLink" href="{US}">Shop US site</a>
+      </div>
+    </div>
+    <div class="Wrap Fine">Apex Hybrid Co is an independent athletic brand for hybrid racing and recovery. Not affiliated with or endorsed by HYROX World GmbH. HYROX is a registered trademark of its owner. Secure checkout and fulfillment by Fourthwall.</div>
+  </footer>
+<script src="utm.js?v=20261209eu"></script>
+<script src="eu.js?v=20261209b" defer></script>
+<script data-goatcounter="https://apexhybridco.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
+'''
+open('index.html', 'w', encoding='utf-8').write(HEAD + BODY)
+today = datetime.date.today().isoformat()
+open('sitemap.xml', 'w').write(f'''<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://eu.apexhybridco.com/</loc>
+    <lastmod>{today}</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-150" href="https://eu.apexhybridco.com/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://www.apexhybridco.com/"/>
+  </url>
+</urlset>
+''')
+print('built', len(HEAD + BODY), 'bytes')

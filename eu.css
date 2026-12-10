@@ -1,0 +1,155 @@
+/* Apex Hybrid Co EU site. Tokens and components mirror the main site's styles.css. */
+:root{--carbon:#0b0f17;--ink:#12161e;--alabaster:#f4f1eb;--stone:#e7e2d8;--line:rgba(18,22,30,.12);--muted:#5e6672;--cobalt:#0066ff;--cobalt-deep:#004fd1;--cyan:#00f0ff;--sans:"Inter Tight","Inter","Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--alabaster);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p{margin:0}
+.Wrap{width:min(1440px,calc(100% - 48px));margin:0 auto}
+
+/* header */
+.SiteHead{position:sticky;top:0;z-index:40;background:rgba(244,241,235,.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.SiteHead__row{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.Brand{display:flex;align-items:center;gap:12px}
+.Wordmark{display:inline-flex;align-items:center;gap:10px;line-height:1;letter-spacing:-.04em}
+.Wordmark__logo{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:8px;background:#0d1017;border:1.5px solid #0066ff;box-shadow:0 2px 8px rgba(13,16,23,.14);flex-shrink:0}
+.Wordmark__text{display:flex;flex-direction:column}
+.Wordmark__text strong{font-size:22px;font-weight:650}
+.Wordmark__text span{margin-top:4px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:550}
+.SiteFooter .Wordmark__text span{color:#8b95a1}.SiteFooter .Wordmark{color:#fff}
+.SiteFooter .Wordmark__logo{background:#151b26}
+.EUTag{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;border:1.5px solid var(--cobalt);color:var(--cobalt);font-size:11px;font-weight:800;letter-spacing:.12em}
+.USLink{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--ink);font-size:13px;font-weight:600;white-space:nowrap}
+.USLink:hover{background:var(--ink);color:#fff}
+
+/* buttons */
+.Btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;font-size:14px;font-weight:600;letter-spacing:-.01em;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.Btn--cobalt{background:var(--cobalt);color:#fff}.Btn--cobalt:hover{background:var(--cobalt-deep)}
+.Btn--ghost{border-color:var(--ink);background:transparent;color:var(--ink)}.Btn--ghost:hover{background:var(--ink);color:#fff}
+.Btn--lg{min-height:54px;padding:0 28px;font-size:15px}
+.Btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+
+/* hero */
+.EUHero{background:var(--carbon);color:#f4f1eb;border-bottom:1px solid #1f2937}
+.EUHero__in{padding:80px 0 76px}
+.Eyebrow{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
+.EUHero h1{margin-top:20px;font-size:clamp(54px,8vw,120px);line-height:.88;letter-spacing:-.06em;font-weight:600;color:#f7f4ee;max-width:12ch}
+.EUHero .Dek{margin-top:24px;max-width:50ch;color:#c5ced6;font-size:19px;line-height:1.45}
+.EUHero__cta{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
+.EUHero .Btn--ghost{color:#fff;border-color:rgba(255,255,255,.45)}.EUHero .Btn--ghost:hover{background:#fff;color:var(--carbon)}
+.EUHero__notes{margin:28px 0 0;padding:0;list-style:none;display:flex;gap:10px 22px;flex-wrap:wrap;color:#8b95a1;font-size:13px}
+.EUHero__notes li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--cobalt);margin-right:8px;vertical-align:1px}
+
+/* sections */
+.Sec{padding:56px 0 64px}
+.Sec--dark{background:var(--carbon);color:#f8fafc}
+.SectionHead{display:flex;justify-content:space-between;gap:32px;align-items:flex-end;margin-bottom:24px}
+.SectionHead h2{font-size:clamp(34px,4vw,56px);letter-spacing:-.048em;line-height:.96;font-weight:580}
+.SectionHead p{max-width:42ch;color:var(--muted);font-size:16px}
+.Sec--dark .SectionHead h2{color:#fff}.Sec--dark .SectionHead p{color:#9aa5b1}
+
+/* city chips */
+.Chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+.Chips button{border:1px solid #475569;background:transparent;color:#fff;font:inherit;font-weight:800;font-size:13px;border-radius:999px;padding:8px 16px;cursor:pointer}
+.Chips button:hover{border-color:#fff}
+.Chips button[aria-pressed="true"]{background:#fff;color:#0b0f17;border-color:#fff}
+
+/* product cards */
+.EUGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 22px}
+.Card{display:flex;flex-direction:column;min-width:0;border-radius:18px;transition:box-shadow .25s,transform .25s}
+.Card__media{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:16px;background:#e4e4e4}
+.Sec--dark .Card__media{border:1px solid #1f2937}
+.Card__hit{display:block;width:100%;height:100%}
+.Card__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;transition:opacity .25s ease,transform .5s ease}
+.Card__img--b{opacity:0}
+@media (hover:hover){.Card:hover .Card__img--b{opacity:1}.Card:hover .Card__img:not(.Card__img--b){transform:scale(1.02)}.Card:hover .Card__img--b{transform:scale(1.02)}}
+.Card__body{padding:14px 2px 2px;display:flex;flex-direction:column;gap:6px;flex:1}
+.Card__kind{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--cobalt)}
+.Card h3{font-size:16px;letter-spacing:-.03em;font-weight:600;line-height:1.2}
+.Sec--dark .Card h3{color:#fff}
+.Price{font-weight:650;letter-spacing:-.03em;font-size:18px}
+.CurNote{display:block;font-size:12px;color:#9aa5b1;line-height:1.35;margin-top:-2px}
+.Sec--light .CurNote{color:var(--muted)}
+.Card__buy{width:100%;margin-top:auto}
+.Card__body .Btn{margin-top:8px}
+.Card.is-hl{box-shadow:0 0 0 3px var(--cyan),0 14px 40px rgba(0,240,255,.18);transform:translateY(-4px)}
+
+/* race calendar */
+.Cal{background:var(--alabaster)}
+.Cal__tools{display:flex;gap:8px}
+.Cal__tools button{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:transparent;font-size:18px;cursor:pointer;color:var(--ink)}
+.Cal__tools button:hover{background:var(--ink);color:#fff}
+.Cal__rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 16px;margin:0;list-style:none;scrollbar-width:thin}
+.Cal__item{flex:0 0 210px;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;position:relative;display:flex;flex-direction:column;gap:2px}
+.Cal__item small{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.Cal__item strong{font-size:22px;letter-spacing:-.035em;font-weight:620;line-height:1.1;margin-top:6px}
+.Cal__item span{font-size:15px;color:var(--ink);margin-top:6px;font-weight:550;font-variant-numeric:tabular-nums}
+.Cal__item em{font-style:normal;margin-top:10px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--cobalt)}
+.Cal__item--wb{border-top:3px solid var(--cobalt)}
+.Cal__item--now::after{content:"This week";position:absolute;top:14px;right:14px;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--carbon);color:#fff;padding:3px 8px;border-radius:999px}
+.Cal__item--wb em a:hover{text-decoration:underline}
+.Cal__src{margin-top:6px;font-size:12.5px;color:var(--muted)}.Cal__src a{text-decoration:underline}
+
+/* shipping strip */
+.Ship{background:var(--stone);border-top:1px solid var(--line)}
+.Ship__in{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px 0;flex-wrap:wrap}
+.Ship strong{font-size:20px;letter-spacing:-.03em;font-weight:620}
+.Ship p{color:var(--muted);font-size:15px;margin-top:2px;max-width:60ch}
+.Ship__links{display:flex;gap:12px;flex-wrap:wrap}
+
+/* more gear */
+.More{background:var(--alabaster)}
+.More .Card__media{border:1px solid var(--line)}
+.More .EUGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.More__cta{margin-top:32px;display:flex;justify-content:center}
+
+/* footer */
+.SiteFooter{background:#10141c;color:#d5dbe2;padding:52px 0 32px}
+.FootGrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+.SiteFooter h4{margin:0 0 10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.SiteFooter .FootLink{display:block;padding:4px 0;font-size:14px;color:#c5ced6}.SiteFooter .FootLink:hover{color:#fff}
+.SiteFooter p{color:#c5ced6;font-size:14px;margin-top:14px}
+.Fine{margin-top:32px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);color:#8b95a1;font-size:12px;max-width:90ch}
+
+@media (max-width:1100px){.EUGrid,.More .EUGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){
+  .Wrap{width:calc(100% - 28px)}
+  .SiteHead__row{min-height:58px}
+  .USLink{height:36px;padding:0 12px;font-size:12px}
+  .EUHero__in{padding:44px 0 44px}
+  .EUHero h1{font-size:clamp(46px,14vw,64px)}
+  .EUHero .Dek{font-size:16px;margin-top:18px}
+  .EUHero__cta{margin-top:24px}.EUHero__cta .Btn{flex:1 1 auto}
+  .Sec{padding:36px 0 40px}
+  .SectionHead{flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:18px}
+  .EUGrid,.More .EUGrid{gap:24px 12px}
+  .Card h3{font-size:14px}.Price{font-size:16px}
+  .Card__body .Btn{min-height:42px}
+  .Cal__item{flex-basis:170px;padding:14px}.Cal__item strong{font-size:19px}
+  .Cal__tools{display:none}
+  .Ship__in{flex-direction:column;align-items:flex-start}
+  .FootGrid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* ?race=<city> spotlight: photo, price and Buy on the first phone screen */
+.Spot{background:var(--carbon);color:#f8fafc;border-bottom:1px solid #1f2937;padding:20px 0 22px}
+.Spot[hidden]{display:none}
+.Spot__in{display:grid;grid-template-columns:170px minmax(0,560px);gap:22px;align-items:center}
+.Spot__img{display:block;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:#e4e4e4}
+.Spot__img img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.Spot__txt{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.Spot h2{font-size:clamp(24px,3.4vw,38px);letter-spacing:-.045em;line-height:1;font-weight:600;color:#fff}
+.Spot .Price{font-size:22px;color:#fff}
+.Spot .CurNote{margin-top:0}
+.Spot .Btn{margin-top:8px}
+html.has-race .EUHero__in{padding-top:48px}
+.Cal__item--pick{outline:3px solid var(--cyan);outline-offset:2px}
+@media (max-width:860px){
+  .Spot{padding:14px 0 16px}
+  .Spot__in{grid-template-columns:128px 1fr;gap:14px}
+  .Spot .Price{font-size:20px}
+  .Spot .Btn{min-height:46px;width:100%}
+  html.has-race .EUHero__in{padding-top:32px}
+}

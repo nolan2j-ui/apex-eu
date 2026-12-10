@@ -1,0 +1,314 @@
+{
+ "_readme": "Single source of truth for every Buy URL on the EU site. To swap a link, edit the 'buy' value here and run: python3 build.py  (rewrites index.html). Windbreaker buy links will move to the EU-made SOL'S versions later.",
+ "shopAllEU": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/collections/all",
+ "_shopAllEU_note": "Switch to https://apex-hybrid-co-shop.fourthwall.com/en-eur/collections/eu once Fourthwall publishes it (returned 404 on 2026-12-09).",
+ "usSite": "https://www.apexhybridco.com/?region=us",
+ "windbreakers": [
+  {
+   "key": "london",
+   "city": "London",
+   "name": "London Race Day Windbreaker",
+   "price": "$68",
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/london-race-day-windbreaker"
+  },
+  {
+   "key": "paris",
+   "city": "Paris",
+   "name": "Paris Race Day Windbreaker",
+   "price": "$68",
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/paris-race-day-windbreaker"
+  },
+  {
+   "key": "frankfurt",
+   "city": "Frankfurt",
+   "name": "Frankfurt Race Day Windbreaker",
+   "price": "$68",
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/frankfurt-race-day-windbreaker"
+  },
+  {
+   "key": "stockholm",
+   "city": "Stockholm",
+   "name": "Stockholm Race Day Windbreaker",
+   "price": "$68",
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/stockholm-race-day-windbreaker"
+  }
+ ],
+ "gear": [
+  {
+   "key": "1km-split",
+   "kind": "Tee",
+   "name": "1KM Split",
+   "price": "$38",
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/1km-split-station-repeat-tech-tee"
+  },
+  {
+   "key": "zero-excuses",
+   "kind": "Tee",
+   "name": "Zero Excuses",
+   "price": "$38",
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/apex-heavyweight-hybrid-tee-8-runs-8-stations-zero-excuses"
+  },
+  {
+   "key": "erg-tee",
+   "kind": "Tee",
+   "name": "Erg Doesn't Care",
+   "price": "$38",
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/apex-heavyweight-hybrid-tee-the-erg-doesnt-care-how-you-feel"
+  },
+  {
+   "key": "run-station-repeat-tee",
+   "kind": "Tee",
+   "name": "Run Station Repeat",
+   "price": "$38",
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/apex-heavyweight-hybrid-tee-run-station-repeat"
+  },
+  {
+   "key": "sled-push-tee",
+   "kind": "Tee",
+   "name": "Sled Push Enthusiast",
+   "price": "$38",
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/apex-heavyweight-hybrid-tee-sled-push-enthusiast"
+  },
+  {
+   "key": "build-character-hoodie",
+   "kind": "Hoodie",
+   "name": "Build Character",
+   "price": "$56",
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/build-character"
+  },
+  {
+   "key": "erg-hoodie",
+   "kind": "Hoodie",
+   "name": "Erg Doesn't Care",
+   "price": "$56",
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/erg-doesnt-care"
+  },
+  {
+   "key": "run-station-repeat-hoodie",
+   "kind": "Hoodie",
+   "name": "Run Station Repeat",
+   "price": "$56",
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/run-station-repeat"
+  }
+ ],
+ "_calendar_source": "https://hyrox.com/find-my-race/ (checked 2026-12-09). Youngstars kids events omitted.",
+ "calendar": [
+  {
+   "city": "Stockholm",
+   "country": "Sweden",
+   "dates": "10–13 Dec 2026",
+   "wb": "stockholm",
+   "slug": "stockholm",
+   "product": "stockholm"
+  },
+  {
+   "city": "Frankfurt",
+   "country": "Germany",
+   "dates": "10–13 Dec 2026",
+   "wb": "frankfurt",
+   "slug": "frankfurt",
+   "product": "frankfurt"
+  },
+  {
+   "city": "Paris",
+   "country": "France",
+   "dates": "12–20 Dec 2026",
+   "wb": "paris",
+   "slug": "paris",
+   "product": "paris"
+  },
+  {
+   "city": "Gent",
+   "country": "Belgium",
+   "dates": "17–20 Dec 2026",
+   "slug": "gent",
+   "product": "1km-split"
+  },
+  {
+   "city": "Helsinki",
+   "country": "Finland",
+   "dates": "18–20 Dec 2026",
+   "slug": "helsinki",
+   "product": "1km-split"
+  },
+  {
+   "city": "Manchester",
+   "country": "United Kingdom",
+   "dates": "20–31 Jan 2027",
+   "slug": "manchester",
+   "product": "1km-split"
+  },
+  {
+   "city": "Amsterdam",
+   "country": "Netherlands",
+   "dates": "22–31 Jan 2027",
+   "slug": "amsterdam",
+   "product": "1km-split"
+  },
+  {
+   "city": "Verona",
+   "country": "Italy",
+   "dates": "28–31 Jan 2027",
+   "slug": "verona",
+   "product": "1km-split"
+  },
+  {
+   "city": "Toulouse",
+   "country": "France",
+   "dates": "3–7 Feb 2027",
+   "slug": "toulouse",
+   "product": "1km-split"
+  },
+  {
+   "city": "Bilbao",
+   "country": "Spain",
+   "dates": "5–7 Feb 2027",
+   "slug": "bilbao",
+   "product": "1km-split"
+  },
+  {
+   "city": "Basel",
+   "country": "Switzerland",
+   "dates": "12–14 Feb 2027",
+   "slug": "basel",
+   "product": "1km-split"
+  },
+  {
+   "city": "Katowice",
+   "country": "Poland",
+   "dates": "19–21 Feb 2027",
+   "slug": "katowice",
+   "product": "1km-split"
+  },
+  {
+   "city": "Vienna",
+   "country": "Austria",
+   "dates": "19–21 Feb 2027",
+   "slug": "vienna",
+   "product": "1km-split"
+  },
+  {
+   "city": "Mechelen",
+   "country": "Belgium",
+   "dates": "3–7 Mar 2027",
+   "slug": "mechelen",
+   "product": "1km-split"
+  },
+  {
+   "city": "Glasgow",
+   "country": "United Kingdom",
+   "dates": "10–14 Mar 2027",
+   "slug": "glasgow",
+   "product": "1km-split"
+  },
+  {
+   "city": "Madrid",
+   "country": "Spain",
+   "dates": "17–21 Mar 2027",
+   "slug": "madrid",
+   "product": "1km-split"
+  },
+  {
+   "city": "Copenhagen",
+   "country": "Denmark",
+   "dates": "25–28 Mar 2027",
+   "slug": "copenhagen",
+   "product": "1km-split"
+  },
+  {
+   "city": "Rotterdam",
+   "country": "Netherlands",
+   "dates": "1–4 Apr 2027",
+   "slug": "rotterdam",
+   "product": "1km-split"
+  },
+  {
+   "city": "Bari",
+   "country": "Italy",
+   "dates": "2–4 Apr 2027",
+   "slug": "bari",
+   "product": "1km-split"
+  },
+  {
+   "city": "Warsaw",
+   "country": "Poland",
+   "dates": "7–11 Apr 2027",
+   "slug": "warsaw",
+   "product": "1km-split"
+  },
+  {
+   "city": "Paris Grand Palais",
+   "country": "France",
+   "dates": "8–12 Apr 2027",
+   "wb": "paris",
+   "slug": "paris-grand-palais",
+   "product": "paris"
+  },
+  {
+   "city": "Cologne",
+   "country": "Germany",
+   "dates": "8–11 Apr 2027",
+   "slug": "cologne",
+   "product": "1km-split"
+  },
+  {
+   "city": "Málaga",
+   "country": "Spain",
+   "dates": "15–18 Apr 2027",
+   "slug": "malaga",
+   "product": "1km-split"
+  },
+  {
+   "city": "Helsinki",
+   "country": "Finland",
+   "dates": "16–18 Apr 2027",
+   "slug": "helsinki-2",
+   "product": "1km-split"
+  },
+  {
+   "city": "London Olympia",
+   "country": "United Kingdom",
+   "dates": "24 Apr–2 May 2027",
+   "wb": "london",
+   "slug": "london",
+   "product": "london"
+  },
+  {
+   "city": "Kraków",
+   "country": "Poland",
+   "dates": "7–9 May 2027",
+   "slug": "krakow",
+   "product": "1km-split"
+  },
+  {
+   "city": "Lyon",
+   "country": "France",
+   "dates": "12–16 May 2027",
+   "slug": "lyon",
+   "product": "1km-split"
+  },
+  {
+   "city": "Cardiff",
+   "country": "United Kingdom",
+   "dates": "20–29 May 2027",
+   "slug": "cardiff",
+   "product": "1km-split"
+  },
+  {
+   "city": "Rimini",
+   "country": "Italy",
+   "dates": "27–30 May 2027",
+   "slug": "rimini",
+   "product": "1km-split"
+  },
+  {
+   "city": "Riga",
+   "country": "Latvia",
+   "dates": "28–30 May 2027",
+   "slug": "riga",
+   "product": "1km-split"
+  }
+ ],
+ "defaultRaceProduct": "1km-split",
+ "_race_note": "?race=<slug> opens a spotlight (photo, price, Buy) for 'product' (a windbreaker or gear key). Cities without a city windbreaker use defaultRaceProduct; change per race via the 'product' field."
+}
