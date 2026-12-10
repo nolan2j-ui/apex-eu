@@ -310,5 +310,17 @@
   }
  ],
  "defaultRaceProduct": "1km-split",
- "_race_note": "?race=<slug> opens a spotlight (photo, price, Buy) for 'product' (a windbreaker or gear key). Cities without a city windbreaker use defaultRaceProduct; change per race via the 'product' field."
+ "_race_note": "?race=<slug> opens a spotlight (photo, price, Buy) for 'product' (a windbreaker or gear key). Cities without a city windbreaker use defaultRaceProduct; change per race via the 'product' field.",
+ "canBeMadeInEurope": {
+  "_readme": "Row under the windbreaker Buy block. enabled=false hides it everywhere. Items are keys from 'gear' (published Comfort Colors 1717 tees). Wording must stay 'Can be made in Europe': Fourthwall picks the print facility, so never promise EU shipping or race-day arrival. Add the EU hoodie/shorts here only after Nolan OKs Frito's EU drafts and they are published.",
+  "enabled": true,
+  "label": "Can be made in Europe",
+  "note": "Fourthwall picks the print facility.",
+  "items": [
+   "1km-split",
+   "zero-excuses",
+   "erg-tee",
+   "run-station-repeat-tee"
+  ]
+ }
 }

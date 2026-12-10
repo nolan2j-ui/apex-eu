@@ -43,6 +43,15 @@ for r in C['calendar']:
     cal += f'''
           <li class="Cal__item{' Cal__item--wb' if wb else ''}" id="race-{r['slug']}" data-start="{s}" data-end="{en}"><small>{e(r['country'])}</small><strong>{e(r['city'])}</strong><span>{e(r['dates'])}</span>{tag}</li>'''
 
+FAST = C.get('canBeMadeInEurope', {})
+def fast_row(exclude=None, cls=''):
+    if not FAST.get('enabled'): return ''
+    gear = {p['key']: p for p in C['gear']}
+    items = [gear[k] for k in FAST['items'] if k in gear and k != exclude][:3]
+    if not items: return ''
+    li = ''.join(f'<a class="Fast__item" href="{e(p["buy"])}"><img src="images/{p["key"]}-t.webp" alt="{e(p["name"])} tee on model" width="120" height="160" loading="lazy" decoding="async"><span><strong>{e(p["name"])}</strong><small>{e(p["price"])} · Buy</small></span></a>' for p in items)
+    return f'<div class="Fast{cls}"><p class="Fast__label">{e(FAST["label"])}<small> {e(FAST["note"])}</small></p><div class="Fast__row">{li}</div></div>'
+
 # spotlight data for ?race=<slug>
 prod = {p['key']: dict(p, group='wb') for p in C['windbreakers']}
 prod.update({p['key']: dict(p, group='gear') for p in C['gear']})
@@ -50,14 +59,14 @@ races = {}
 for r in C['calendar']:
     p = prod[r['product']]
     races[r['slug']] = {'city': r['city'], 'dates': r['dates'], 'name': p['name'], 'kind': p.get('kind', 'Windbreaker'),
-                        'price': p['price'], 'img': f"images/{p['key']}.webp", 'buy': p['buy']}
+                        'price': p['price'], 'img': f"images/{p['key']}.webp", 'buy': p['buy'], 'fast': fast_row(exclude=p['key'], cls=' Fast--spot')}
 racedata = json.dumps(races, ensure_ascii=False).replace('</', '<\\/')
 
 LOGO = '<span class="Wordmark__logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.5L21 20.5H16.6L12 11.2L7.4 20.5H3L12 2.5Z" fill="#FFFFFF"/><path d="M8.8 15.8H15.2L16.7 18.8H7.3L8.8 15.8Z" fill="#0066ff"/></svg></span><span class="Wordmark__text"><strong>Apex</strong><span>Hybrid Co</span></span>'
 TITLE = 'Apex Hybrid Co EU | Race Day Windbreakers and Race Gear for Europe'
 DESC = 'Apex Hybrid Co for Europe: city Race Day Windbreakers for London, Paris, Frankfurt and Stockholm, plus tees and hoodies for hybrid racing. EU VAT and duties included at checkout.'
 US = e(C['usSite']); ALL = e(C['shopAllEU'])
-SPOT_JS = """(function(){try{var r=new URLSearchParams(location.search).get('race');if(!r)return;r=r.toLowerCase().replace(/[^a-z0-9-]/g,'');var d=JSON.parse(document.getElementById('raceData').textContent)[r];if(!d)return;var s=document.getElementById('raceSpot');s.innerHTML='<div class="Wrap Spot__in"><a class="Spot__img" href="'+d.buy+'"><img src="'+d.img+'" alt="'+d.name+' on model" width="800" height="1067" decoding="async"></a><div class="Spot__txt"><p class="Eyebrow">Racing '+d.city+' &middot; '+d.dates+'</p><h2>'+d.name+'</h2><p class="Price">'+d.price+'</p><small class="CurNote">Charged in your local currency at checkout</small><a class="Btn Btn--cobalt Btn--lg" href="'+d.buy+'">Buy</a></div></div>';s.hidden=false;document.documentElement.classList.add('has-race');var li=document.getElementById('race-'+r);if(li)li.classList.add('Cal__item--pick');}catch(_){}})();"""
+SPOT_JS = """(function(){try{var r=new URLSearchParams(location.search).get('race');if(!r)return;r=r.toLowerCase().replace(/[^a-z0-9-]/g,'');var d=JSON.parse(document.getElementById('raceData').textContent)[r];if(!d)return;var s=document.getElementById('raceSpot');s.innerHTML='<div class="Wrap Spot__in"><a class="Spot__img" href="'+d.buy+'"><img src="'+d.img+'" alt="'+d.name+' on model" width="800" height="1067" decoding="async"></a><div class="Spot__txt"><p class="Eyebrow">Racing '+d.city+' &middot; '+d.dates+'</p><h2>'+d.name+'</h2><p class="Price">'+d.price+'</p><small class="CurNote">Charged in your local currency at checkout</small><a class="Btn Btn--cobalt Btn--lg" href="'+d.buy+'">Buy</a></div></div><div class="Wrap">'+(d.fast||'')+'</div>';s.hidden=false;document.documentElement.classList.add('has-race');var li=document.getElementById('race-'+r);if(li)li.classList.add('Cal__item--pick');}catch(_){}})();"""
 
 HEAD = f'''<!doctype html>
 <html lang="en-150">
@@ -79,7 +88,7 @@ HEAD = f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="eu.css?v=20261209d">
+<link rel="stylesheet" href="eu.css?v=20261209e">
 </head>
 <body id="top">
   <header class="SiteHead">
@@ -120,6 +129,7 @@ BODY = f'''
         <div class="Chips" role="group" aria-label="Choose a city">{chips}</div>
         <div class="EUGrid" id="wbGrid">{wb_cards}
         </div>
+        {fast_row()}
       </div>
     </section>
 
