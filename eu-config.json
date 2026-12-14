@@ -8,7 +8,7 @@
    "key": "stockholm",
    "city": "Stockholm",
    "name": "Stockholm Race Day Windbreaker",
-   "price": "$68",
+   "price": "",
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/stockholm-race-day-windbreaker-eu",
    "photo": "wb-stockholm"
   },
@@ -16,7 +16,7 @@
    "key": "frankfurt",
    "city": "Frankfurt",
    "name": "Frankfurt Race Day Windbreaker",
-   "price": "$68",
+   "price": "",
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/frankfurt-race-day-windbreaker-eu",
    "photo": "wb-frankfurt"
   },
@@ -24,7 +24,7 @@
    "key": "paris-eiffel",
    "city": "Paris Eiffel",
    "name": "Paris Eiffel Race Day Windbreaker",
-   "price": "$68",
+   "price": "",
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/paris-eiffel-race-day-windbreaker-eu",
    "photo": "wb-paris-eiffel"
   },
@@ -32,12 +32,12 @@
    "key": "gent",
    "city": "Gent",
    "name": "Gent Race Day Windbreaker",
-   "price": "$68",
+   "price": "",
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/gent-race-day-windbreaker-eu",
    "photo": "wb-gent",
    "hoodie": {
     "name": "Gent Race Day Hoodie",
-    "price": "$68",
+    "price": "",
     "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/gent-race-day-hoodie-eu",
     "photo": "hd-gent"
    }
@@ -46,12 +46,12 @@
    "key": "manchester",
    "city": "Manchester",
    "name": "Manchester Race Day Windbreaker",
-   "price": "$68",
+   "price": "",
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/manchester-race-day-windbreaker-eu",
    "photo": "wb-manchester",
    "hoodie": {
     "name": "Manchester Race Day Hoodie",
-    "price": "$68",
+    "price": "",
     "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/manchester-race-day-hoodie-eu",
     "photo": "hd-manchester"
    }
@@ -60,12 +60,12 @@
    "key": "amsterdam",
    "city": "Amsterdam",
    "name": "Amsterdam Race Day Windbreaker",
-   "price": "$68",
+   "price": "",
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/amsterdam-race-day-windbreaker-eu",
    "photo": "wb-amsterdam",
    "hoodie": {
     "name": "Amsterdam Race Day Hoodie",
-    "price": "$68",
+    "price": "",
     "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/amsterdam-race-day-hoodie-eu",
     "photo": "hd-amsterdam"
    }
@@ -74,12 +74,12 @@
    "key": "verona",
    "city": "Verona",
    "name": "Verona Race Day Windbreaker",
-   "price": "$68",
+   "price": "",
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/verona-race-day-windbreaker-eu",
    "photo": "wb-verona",
    "hoodie": {
     "name": "Verona Race Day Hoodie",
-    "price": "$68",
+    "price": "",
     "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/verona-race-day-hoodie-eu",
     "photo": "hd-verona"
    }
@@ -88,12 +88,12 @@
    "key": "toulouse",
    "city": "Toulouse",
    "name": "Toulouse Race Day Windbreaker",
-   "price": "$68",
+   "price": "",
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/toulouse-race-day-windbreaker-eu",
    "photo": "wb-toulouse",
    "hoodie": {
     "name": "Toulouse Race Day Hoodie",
-    "price": "$68",
+    "price": "",
     "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/toulouse-race-day-hoodie-eu",
     "photo": "hd-toulouse"
    }
@@ -102,12 +102,12 @@
    "key": "vienna",
    "city": "Vienna",
    "name": "Vienna Race Day Windbreaker",
-   "price": "$68",
+   "price": "",
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/vienna-race-day-windbreaker-eu",
    "photo": "wb-vienna",
    "hoodie": {
     "name": "Vienna Race Day Hoodie",
-    "price": "$68",
+    "price": "",
     "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/vienna-race-day-hoodie-eu",
     "photo": "hd-vienna"
    }
@@ -116,12 +116,12 @@
    "key": "mechelen",
    "city": "Mechelen",
    "name": "Mechelen Race Day Windbreaker",
-   "price": "$68",
+   "price": "",
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/mechelen-race-day-windbreaker-eu",
    "photo": "wb-mechelen",
    "hoodie": {
     "name": "Mechelen Race Day Hoodie",
-    "price": "$68",
+    "price": "",
     "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/mechelen-race-day-hoodie-eu",
     "photo": "hd-mechelen"
    }
@@ -130,12 +130,12 @@
    "key": "glasgow",
    "city": "Glasgow",
    "name": "Glasgow Race Day Windbreaker",
-   "price": "$68",
+   "price": "",
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/glasgow-race-day-windbreaker-eu",
    "photo": "wb-glasgow",
    "hoodie": {
     "name": "Glasgow Race Day Hoodie",
-    "price": "$68",
+    "price": "",
     "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/glasgow-race-day-hoodie-eu",
     "photo": "hd-glasgow"
    }
@@ -144,12 +144,12 @@
    "key": "madrid",
    "city": "Madrid",
    "name": "Madrid Race Day Windbreaker",
-   "price": "$68",
+   "price": "",
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/madrid-race-day-windbreaker-eu",
    "photo": "wb-madrid",
    "hoodie": {
     "name": "Madrid Race Day Hoodie",
-    "price": "$68",
+    "price": "",
     "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/madrid-race-day-hoodie-eu",
     "photo": "hd-madrid"
    }
@@ -158,12 +158,12 @@
    "key": "copenhagen",
    "city": "Copenhagen",
    "name": "Copenhagen Race Day Windbreaker",
-   "price": "$68",
+   "price": "",
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/copenhagen-race-day-windbreaker-eu",
    "photo": "wb-copenhagen",
    "hoodie": {
     "name": "Copenhagen Race Day Hoodie",
-    "price": "$68",
+    "price": "",
     "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/copenhagen-race-day-hoodie-eu",
     "photo": "hd-copenhagen"
    }
@@ -172,12 +172,12 @@
    "key": "rotterdam",
    "city": "Rotterdam",
    "name": "Rotterdam Race Day Windbreaker",
-   "price": "$68",
+   "price": "",
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/rotterdam-race-day-windbreaker-eu",
    "photo": "wb-rotterdam",
    "hoodie": {
     "name": "Rotterdam Race Day Hoodie",
-    "price": "$68",
+    "price": "",
     "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/rotterdam-race-day-hoodie-eu",
     "photo": "hd-rotterdam"
    }
@@ -186,12 +186,12 @@
    "key": "warsaw",
    "city": "Warsaw",
    "name": "Warsaw Race Day Windbreaker",
-   "price": "$68",
+   "price": "",
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/warsaw-race-day-windbreaker-eu",
    "photo": "wb-warsaw",
    "hoodie": {
     "name": "Warsaw Race Day Hoodie",
-    "price": "$68",
+    "price": "",
     "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/warsaw-race-day-hoodie-eu",
     "photo": "hd-warsaw"
    }
@@ -200,12 +200,12 @@
    "key": "paris-grand-palais",
    "city": "Paris Grand Palais",
    "name": "Paris Grand Palais Race Day Windbreaker",
-   "price": "$68",
+   "price": "",
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/paris-grand-palais-race-day-windbreaker-eu",
    "photo": "wb-paris-grand-palais",
    "hoodie": {
     "name": "Paris Grand Palais Race Day Hoodie",
-    "price": "$68",
+    "price": "",
     "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/paris-grand-palais-race-day-hoodie-eu",
     "photo": "hd-paris-grand-palais"
    }
@@ -214,12 +214,12 @@
    "key": "cologne",
    "city": "Cologne",
    "name": "Cologne Race Day Windbreaker",
-   "price": "$68",
+   "price": "",
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/cologne-race-day-windbreaker-eu",
    "photo": "wb-cologne",
    "hoodie": {
     "name": "Cologne Race Day Hoodie",
-    "price": "$68",
+    "price": "",
     "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/cologne-race-day-hoodie-eu",
     "photo": "hd-cologne"
    }
@@ -228,12 +228,12 @@
    "key": "malaga",
    "city": "Málaga",
    "name": "Málaga Race Day Windbreaker",
-   "price": "$68",
+   "price": "",
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/malaga-race-day-windbreaker-eu",
    "photo": "wb-malaga",
    "hoodie": {
     "name": "Málaga Race Day Hoodie",
-    "price": "$68",
+    "price": "",
     "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/malaga-race-day-hoodie-eu",
     "photo": "hd-malaga"
    }
@@ -242,12 +242,12 @@
    "key": "london-olympia",
    "city": "London Olympia",
    "name": "London Olympia Race Day Windbreaker",
-   "price": "$68",
+   "price": "",
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/london-olympia-race-day-windbreaker-eu",
    "photo": "wb-london-olympia",
    "hoodie": {
     "name": "London Olympia Race Day Hoodie",
-    "price": "$68",
+    "price": "",
     "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/london-olympia-race-day-hoodie-eu",
     "photo": "hd-london-olympia"
    }
@@ -256,12 +256,12 @@
    "key": "lyon",
    "city": "Lyon",
    "name": "Lyon Race Day Windbreaker",
-   "price": "$68",
+   "price": "",
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/lyon-race-day-windbreaker-eu",
    "photo": "wb-lyon",
    "hoodie": {
     "name": "Lyon Race Day Hoodie",
-    "price": "$68",
+    "price": "",
     "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/lyon-race-day-hoodie-eu",
     "photo": "hd-lyon"
    }
@@ -270,12 +270,12 @@
    "key": "cardiff",
    "city": "Cardiff",
    "name": "Cardiff Race Day Windbreaker",
-   "price": "$68",
+   "price": "",
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/cardiff-race-day-windbreaker-eu",
    "photo": "wb-cardiff",
    "hoodie": {
     "name": "Cardiff Race Day Hoodie",
-    "price": "$68",
+    "price": "",
     "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/cardiff-race-day-hoodie-eu",
     "photo": "hd-cardiff"
    }
@@ -284,12 +284,12 @@
    "key": "rimini",
    "city": "Rimini",
    "name": "Rimini Race Day Windbreaker",
-   "price": "$68",
+   "price": "",
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/rimini-race-day-windbreaker-eu",
    "photo": "wb-rimini",
    "hoodie": {
     "name": "Rimini Race Day Hoodie",
-    "price": "$68",
+    "price": "",
     "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/rimini-race-day-hoodie-eu",
     "photo": "hd-rimini"
    }
@@ -298,7 +298,7 @@
    "key": "europe-tour",
    "city": "Europe 26/27 Tour",
    "name": "Europe 26/27 Tour Windbreaker",
-   "price": "$68",
+   "price": "",
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/europe-26-27-tour-windbreaker",
    "datesLabel": "26/27 SEASON",
    "photo": "wb-europe-tour"
@@ -309,56 +309,56 @@
    "key": "1km-split",
    "kind": "Tee",
    "name": "1KM Split",
-   "price": "$38",
+   "price": "",
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/1km-split-station-repeat-tech-tee"
   },
   {
    "key": "zero-excuses",
    "kind": "Tee",
    "name": "Zero Excuses",
-   "price": "$38",
+   "price": "",
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/apex-heavyweight-hybrid-tee-8-runs-8-stations-zero-excuses"
   },
   {
    "key": "erg-tee",
    "kind": "Tee",
    "name": "Erg Doesn't Care",
-   "price": "$38",
+   "price": "",
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/apex-heavyweight-hybrid-tee-the-erg-doesnt-care-how-you-feel"
   },
   {
    "key": "run-station-repeat-tee",
    "kind": "Tee",
    "name": "Run Station Repeat",
-   "price": "$38",
+   "price": "",
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/apex-heavyweight-hybrid-tee-run-station-repeat"
   },
   {
    "key": "sled-push-tee",
    "kind": "Tee",
    "name": "Sled Push Enthusiast",
-   "price": "$38",
+   "price": "",
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/apex-heavyweight-hybrid-tee-sled-push-enthusiast"
   },
   {
    "key": "build-character-hoodie",
    "kind": "Hoodie",
    "name": "Build Character",
-   "price": "$56",
+   "price": "",
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/build-character"
   },
   {
    "key": "erg-hoodie",
    "kind": "Hoodie",
    "name": "Erg Doesn't Care",
-   "price": "$56",
+   "price": "",
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/erg-doesnt-care"
   },
   {
    "key": "run-station-repeat-hoodie",
    "kind": "Hoodie",
    "name": "Run Station Repeat",
-   "price": "$56",
+   "price": "",
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/run-station-repeat"
   }
  ],

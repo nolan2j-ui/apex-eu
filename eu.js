@@ -25,7 +25,7 @@
       if (cityEl) cityEl.textContent = it.city;
       if (datesEl) { datesEl.textContent = it.dates || ''; datesEl.hidden = !it.dates; }
       title.textContent = it.name;
-      price.textContent = it.price;
+      if (price) price.textContent = it.price;
       buy.href = utm(it.buy);
       buy.setAttribute('aria-label', 'Buy ' + it.name);
       // City hoodie card (only for cities with an EU race-day hoodie in eu-config.json).

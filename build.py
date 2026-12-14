@@ -5,6 +5,11 @@ import json, html, datetime, os
 C = json.load(open('eu-config.json', encoding='utf-8'))
 e = html.escape
 IMG_V = '?v=20261209eu4'  # bump when card photos change (GitHub Pages caches images 10 min)
+
+def price_html(price, indent, pid=''):
+    # EU home shows no USD figures: the price line is only written when a price is set in eu-config.json.
+    if not price: return ''
+    return f'{indent}<p class="Price"{pid}>{e(price)}</p>\n'  # bump when card photos change (GitHub Pages caches images 10 min)
 MON = {m: i for i, m in enumerate(['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], 1)}
 
 def iso_range(s):
@@ -28,8 +33,7 @@ def card(p, wb=False, lazy=True):
             <div class="Card__body">
               {kind}
               <h3><a href="{b}">{e(p['name'])}</a></h3>
-              <p class="Price">{e(p['price'])}</p>
-              <small class="CurNote">Charged in your local currency at checkout</small>
+{price_html(p['price'], '              ')}              <small class="CurNote">Charged in your local currency at checkout</small>
               <a class="Btn Btn--cobalt Card__buy" href="{b}" aria-label="Buy {e(p['name'])}">Buy</a>
             </div>
           </article>'''
@@ -91,7 +95,7 @@ def fast_row(exclude=None, cls=''):
     gear = {p['key']: p for p in C['gear']}
     items = [gear[k] for k in FAST['items'] if k in gear and k != exclude][:3]
     if not items: return ''
-    li = ''.join(f'<a class="Fast__item" href="{e(p["buy"])}"><img src="images/{p["key"]}-t.webp{IMG_V}" alt="{e(p["name"])} tee on model" width="120" height="160" loading="lazy" decoding="async"><span><strong>{e(p["name"])}</strong><small>{e(p["price"])} · Buy</small></span></a>' for p in items)
+    li = ''.join(f'<a class="Fast__item" href="{e(p["buy"])}"><img src="images/{p["key"]}-t.webp{IMG_V}" alt="{e(p["name"])} tee on model" width="120" height="160" loading="lazy" decoding="async"><span><strong>{e(p["name"])}</strong><small>{e(p["price"]) + ' · ' if p["price"] else ''}Buy</small></span></a>' for p in items)
     return f'<div class="Fast{cls}"><p class="Fast__label">{e(FAST["label"])}<small> {e(FAST["note"])}</small></p><div class="Fast__row">{li}</div></div>'
 
 # spotlight data for ?race=<slug>
@@ -114,7 +118,7 @@ LOGO = '<span class="Wordmark__logo" aria-hidden="true"><svg width="20" height="
 TITLE = 'Apex Hybrid Co EU | Race Day Windbreakers and Race Gear for Europe'
 DESC = C.get('copy', {}).get('description') or 'Apex Hybrid Co for Europe: Race Day Windbreakers for HYRX races across Europe, plus tees and hoodies for hybrid racing.'
 US = e(C['usSite']); ALL = e(C['shopAllEU'])
-SPOT_JS = """(function(){function spot(){try{var r=new URLSearchParams(location.search).get('race');if(!r)return;r=r.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9-]/g,'');var d=JSON.parse(document.getElementById('raceData').textContent)[r];if(!d)return;var s=document.getElementById('raceSpot');s.innerHTML='<div class="Wrap Spot__in"><a class="Spot__img" href="'+d.buy+'"><img src="'+d.img+'" alt="'+d.name+' on model" width="800" height="1067" decoding="async"></a><div class="Spot__txt"><p class="Eyebrow">Racing '+d.city+' &middot; '+d.dates+'</p><h2>'+d.name+'</h2><p class="Price">'+d.price+'</p><small class="CurNote">Charged in your local currency at checkout</small><a class="Btn Btn--cobalt Btn--lg" href="'+d.buy+'">Buy</a></div></div><div class="Wrap">'+(d.fast||'')+'</div>';s.hidden=false;document.documentElement.classList.add('has-race');var li=document.getElementById('race-'+(d.cal||r));if(li)li.classList.add('Cal__item--pick');if(window.apexUtmUrl){var fl=s.querySelectorAll('a[href*="fourthwall.com"]');for(var k=0;k<fl.length;k++)fl[k].href=window.apexUtmUrl(fl[k].href);}}catch(_){}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',spot);else spot();})();"""
+SPOT_JS = """(function(){function spot(){try{var r=new URLSearchParams(location.search).get('race');if(!r)return;r=r.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9-]/g,'');var d=JSON.parse(document.getElementById('raceData').textContent)[r];if(!d)return;var s=document.getElementById('raceSpot');s.innerHTML='<div class="Wrap Spot__in"><a class="Spot__img" href="'+d.buy+'"><img src="'+d.img+'" alt="'+d.name+' on model" width="800" height="1067" decoding="async"></a><div class="Spot__txt"><p class="Eyebrow">Racing '+d.city+' &middot; '+d.dates+'</p><h2>'+d.name+'</h2>'+(d.price?'<p class="Price">'+d.price+'</p>':'')+'<small class="CurNote">Charged in your local currency at checkout</small><a class="Btn Btn--cobalt Btn--lg" href="'+d.buy+'">Buy</a></div></div><div class="Wrap">'+(d.fast||'')+'</div>';s.hidden=false;document.documentElement.classList.add('has-race');var li=document.getElementById('race-'+(d.cal||r));if(li)li.classList.add('Cal__item--pick');if(window.apexUtmUrl){var fl=s.querySelectorAll('a[href*="fourthwall.com"]');for(var k=0;k<fl.length;k++)fl[k].href=window.apexUtmUrl(fl[k].href);}}catch(_){}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',spot);else spot();})();"""
 
 HEAD = f'''<!doctype html>
 <html lang="en-150">
@@ -185,16 +189,14 @@ BODY = f'''
             <p class="Eyebrow" id="wbCity">{e(first['city'])}</p>
             <h3 id="wbTitle">{e(first['name'])}</h3>
             <p class="Wb__dates" id="wbDates">{e(first['dates'])}</p>
-            <p class="Price" id="wbPrice">{e(first['price'])}</p>
-            <small class="CurNote">Charged in your local currency at checkout</small>
+{price_html(first['price'], '            ', ' id="wbPrice"')}            <small class="CurNote">Charged in your local currency at checkout</small>
             <a class="Btn Btn--cobalt Btn--lg Wb__buy" id="wbBuy" href="{e(first['buy'])}">Buy</a>
             <div class="WbHd" id="wbHd"{'' if init_hd else ' hidden'}>
               <a class="WbHd__img" id="wbHdImgLink" href="{e(init_hd['buy']) if init_hd else '#'}" tabindex="-1" aria-hidden="true"><img id="wbHdImg" src="{init_hd['img'] if init_hd else 'images/hd-lyon.webp' + IMG_V}" alt="{e(init_hd['name']) + ' on model' if init_hd else ''}" width="800" height="1067" loading="lazy" decoding="async"></a>
               <div class="WbHd__txt">
                 <p class="WbHd__kind">Hoodie</p>
                 <p class="WbHd__name" id="wbHdName">{e(init_hd['name']) if init_hd else ''}</p>
-                <p class="Price" id="wbHdPrice">{e(init_hd['price']) if init_hd else ''}</p>
-                <a class="Btn Btn--ghost WbHd__buy" id="wbHdBuy" href="{e(init_hd['buy']) if init_hd else '#'}">Buy hoodie</a>
+{price_html(init_hd['price'] if init_hd else '', '                ', ' id="wbHdPrice"')}                <a class="Btn Btn--ghost WbHd__buy" id="wbHdBuy" href="{e(init_hd['buy']) if init_hd else '#'}">Buy hoodie</a>
               </div>
             </div>
           </div>
@@ -261,7 +263,7 @@ BODY = f'''
     <div class="Wrap Fine">Apex Hybrid Co is an independent athletic brand for hybrid racing and recovery. Not affiliated with or endorsed by HYROX World GmbH. HYROX is a registered trademark of its owner. Secure checkout and fulfillment by Fourthwall.</div>
   </footer>
 <script src="utm.js?v=20261209eu"></script>
-<script src="eu.js?v=20261210hd1" defer></script>
+<script src="eu.js?v=20261213usd" defer></script>
 <script data-goatcounter="https://apexhybridco.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
