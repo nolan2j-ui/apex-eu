@@ -223,3 +223,29 @@ html.has-race .EUHero__in{padding-top:48px}
   .WbHd{grid-template-columns:96px minmax(0,1fr);gap:14px;margin-top:18px;padding:12px;max-width:none}
   .WbHd__name{font-size:19px}
 }
+
+/* Consolidated city cards (Dec 19 cleanup): one Race Day Windbreaker card + one Race Day Hoodie card, each with a city <select>. */
+.CityPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px;max-width:1080px;margin:0 auto}
+.CityCard{display:flex;flex-direction:column;min-width:0}
+.CityCard__media{display:block;position:relative;aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:#e4e4e4;border:1px solid #1f2937}
+.CityCard__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+.CityCard__body{display:flex;flex-direction:column;gap:8px;padding-top:20px}
+.CityCard__body .Card__kind{color:#9fb4d8;letter-spacing:.14em}
+.CityCard h3{font-size:clamp(24px,2.4vw,34px);line-height:1.05;letter-spacing:-.04em;font-weight:600;color:#fff}
+.CityCard__dates{font-size:15px;font-weight:500;color:#cbd5e1;font-variant-numeric:tabular-nums}
+.CityCard__dates[hidden]{display:none}
+.CitySel{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.CitySel label{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9aa5b1}
+.CitySel select{appearance:none;-webkit-appearance:none;width:100%;min-height:52px;padding:0 48px 0 18px;border-radius:12px;border:1px solid #3b4658;background-color:#111722;color:#fff;font:inherit;font-size:16px;font-weight:550;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 18px center}
+.CitySel select:hover{border-color:#94a3b8}
+.CitySel select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.CitySel select option{background:#111722;color:#fff}
+.CityCard__buy{margin-top:12px;width:100%;justify-content:center}
+.RacePick{display:inline-flex;align-items:center;gap:8px;margin:-8px 0 24px;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);font-size:13px;font-weight:600;color:#e2e8f0}
+.RacePick[hidden]{display:none}
+.RacePick::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cobalt)}
+@media (max-width:860px){
+  .CityPair{grid-template-columns:minmax(0,1fr);gap:48px}
+  .CityCard__body{padding-top:16px}
+  .CityCard h3{font-size:26px}
+}
