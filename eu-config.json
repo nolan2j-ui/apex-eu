@@ -5,22 +5,6 @@
  "usSite": "https://www.apexhybridco.com/?region=us",
  "windbreakers": [
   {
-   "key": "stockholm",
-   "city": "Stockholm",
-   "name": "Stockholm Race Day Windbreaker",
-   "price": "",
-   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/stockholm-race-day-windbreaker-eu",
-   "photo": "wb-stockholm"
-  },
-  {
-   "key": "frankfurt",
-   "city": "Frankfurt",
-   "name": "Frankfurt Race Day Windbreaker",
-   "price": "",
-   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/frankfurt-race-day-windbreaker-eu",
-   "photo": "wb-frankfurt"
-  },
-  {
    "key": "paris-eiffel",
    "city": "Paris Eiffel",
    "name": "Paris Eiffel Race Day Windbreaker",
@@ -302,6 +286,22 @@
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/europe-26-27-tour-windbreaker",
    "datesLabel": "26/27 SEASON",
    "photo": "wb-europe-tour"
+  },
+  {
+   "key": "stockholm",
+   "city": "Stockholm",
+   "name": "Stockholm Race Day Windbreaker",
+   "price": "",
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/stockholm-race-day-windbreaker-eu",
+   "photo": "wb-stockholm"
+  },
+  {
+   "key": "frankfurt",
+   "city": "Frankfurt",
+   "name": "Frankfurt Race Day Windbreaker",
+   "price": "",
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/frankfurt-race-day-windbreaker-eu",
+   "photo": "wb-frankfurt"
   }
  ],
  "gear": [
@@ -320,13 +320,6 @@
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/apex-heavyweight-hybrid-tee-8-runs-8-stations-zero-excuses"
   },
   {
-   "key": "erg-tee",
-   "kind": "Tee",
-   "name": "Erg Doesn't Care",
-   "price": "",
-   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/apex-heavyweight-hybrid-tee-the-erg-doesnt-care-how-you-feel"
-  },
-  {
    "key": "run-station-repeat-tee",
    "kind": "Tee",
    "name": "Run Station Repeat",
@@ -334,25 +327,11 @@
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/apex-heavyweight-hybrid-tee-run-station-repeat"
   },
   {
-   "key": "sled-push-tee",
-   "kind": "Tee",
-   "name": "Sled Push Enthusiast",
-   "price": "",
-   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/apex-heavyweight-hybrid-tee-sled-push-enthusiast"
-  },
-  {
    "key": "build-character-hoodie",
    "kind": "Hoodie",
    "name": "Build Character",
    "price": "",
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/build-character"
-  },
-  {
-   "key": "erg-hoodie",
-   "kind": "Hoodie",
-   "name": "Erg Doesn't Care",
-   "price": "",
-   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/erg-doesnt-care"
   },
   {
    "key": "run-station-repeat-hoodie",
@@ -613,7 +592,6 @@
   "items": [
    "1km-split",
    "zero-excuses",
-   "erg-tee",
    "run-station-repeat-tee"
   ]
  },

@@ -77,7 +77,8 @@ first = _init_item
 thumb_front = _init_item['img']
 wb_options = ''.join(f'<option value="{e(it["key"])}"' + (' selected' if it['key'] == _init_item['key'] else '') + f'>{e(it["city"])}</option>' for it in wb_items)
 hd_items = [dict(it['hoodie'], key=it['key'], city=it['city'], dates=it['dates']) for it in wb_items if it.get('hoodie')]
-_init_hd_key = _init_item['key'] if _init_item['key'] in hoodie_by_key else hd_items[0]['key']
+# initial hoodie: default windbreaker's city if it has a hoodie, else the next upcoming race (by date) whose city has a hoodie
+_init_hd_key = _init_item['key'] if _init_item['key'] in hoodie_by_key else next((race_wb(r) for r in C['calendar'] if iso_range(r['dates'])[1] >= _today and race_wb(r) in hoodie_by_key), hd_items[0]['key'])
 init_hd = next(h for h in hd_items if h['key'] == _init_hd_key)
 hd_options = ''.join(f'<option value="{e(h["key"])}"' + (' selected' if h['key'] == _init_hd_key else '') + f'>{e(h["city"])}</option>' for h in hd_items)
 # race slug -> calendar element id (for highlighting the picked race); aliases included
@@ -167,7 +168,7 @@ BODY = f'''
         <h1>Built for Europe's race season</h1>
         <p class="Dek">{e(C.get("copy", {}).get("heroDek") or "Race gear for European athletes: Race Day Windbreakers for HYRX races across Europe, plus race tees and hoodies for every start line.")}</p>
         <div class="EUHero__cta">
-          <a class="Btn Btn--cobalt Btn--lg" href="{ALL}">Shop all EU gear</a>
+          <a class="Btn Btn--cobalt Btn--lg" href="#eu-windbreakers">Shop all EU gear</a>
           <a class="Btn Btn--ghost Btn--lg" href="#eu-windbreakers">City windbreakers &amp; hoodies</a>
         </div>
         <ul class="EUHero__notes"><li>EU VAT and duties included at checkout</li><li>Charged in your local currency at checkout</li><li>Made to order</li></ul>
@@ -237,7 +238,7 @@ BODY = f'''
         </div>
         <div class="EUGrid">{gear_cards}
         </div>
-        <div class="More__cta"><a class="Btn Btn--cobalt Btn--lg" href="{ALL}">Shop all EU gear</a></div>
+        <div class="More__cta"><a class="Btn Btn--cobalt Btn--lg" href="#eu-windbreakers">Shop all EU gear</a></div>
       </div>
     </section>
 
@@ -274,7 +275,7 @@ BODY = f'''
     <div class="Wrap Fine">Apex Hybrid Co is an independent athletic brand for hybrid racing and recovery. Not affiliated with or endorsed by HYROX World GmbH. HYROX is a registered trademark of its owner. Secure checkout and fulfillment by Fourthwall.</div>
   </footer>
 <script src="utm.js?v=20261209eu"></script>
-<script src="eu.js?v=20261219city" defer></script>
+<script src="eu.js?v=20261219cut" defer></script>
 <script data-goatcounter="https://apexhybridco.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

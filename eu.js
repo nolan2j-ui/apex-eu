@@ -70,6 +70,15 @@
     var wbItem = wb.select(wbKey) || wb.select(WD.fallback);
     if (raceKey || hashKey) {
       if (hd.byKey[wbItem.key]) hd.select(wbItem.key);
+      else {
+        // picked race has no hoodie: show the next upcoming race (by date) whose city has a hoodie
+        var hl = document.querySelectorAll('#calRail .Cal__item'), hp = null;
+        for (var q = 0; q < hl.length && !hp; q++) {
+          var hq = hl[q].getAttribute('data-wb');
+          if (hd.byKey[hq]) hp = hq;
+        }
+        if (hp) hd.select(hp);
+      }
     } else if (!hd.byKey[wbItem.key]) {
       // default hoodie: the default windbreaker's city, else the next upcoming race that has a hoodie
       var lis = document.querySelectorAll('#calRail .Cal__item'), pick = null;
@@ -103,7 +112,7 @@
       var key = t.getAttribute('data-wb');
       var target = (t.getAttribute('data-pick') === 'hd' && hd.byKey[key]) ? hd : wb;
       target.select(key);
-      var mod = document.getElementById('eu-windbreakers');
+      var mod = (target === hd && hd.card) ? hd.card : document.getElementById('eu-windbreakers');
       if (mod) mod.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
     });
   } else {
