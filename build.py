@@ -293,7 +293,7 @@ BODY = f'''
 <script src="utm.js?v=20261209eu"></script>
 <script src="eu.js?v=20261219cut" defer></script>
 <script src="drop-alert.js?v=20261220alert" defer></script>
-<script src="native-cart.js?v=20261220cart" defer></script>
+<script src="native-cart.js?v=20261220v2" defer></script>
 <script data-goatcounter="https://apexhybridco.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
