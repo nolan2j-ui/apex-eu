@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-150">
+<html lang="en-150" data-apex-region="eu">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -197,6 +197,22 @@
       </div>
     </section>
 
+    <style id="dropAlertCss">.DropAlert{padding:28px 0}.DropAlert__box{background:#0f172a;color:#fff;border-radius:18px;padding:20px 18px;max-width:720px;margin:0 auto}.DropAlert h2{margin:0 0 4px;font-size:22px;letter-spacing:-.03em;color:#fff}.DropAlert__dek{margin:0 0 12px;color:#cbd5e1;font-size:14px;line-height:1.45}.DropAlert__form{display:grid;grid-template-columns:1fr;gap:8px}.DropAlert__form label{font-size:12px;font-weight:700}.DropAlert__form select,.DropAlert__form input{width:100%;min-height:48px;border:0;border-radius:12px;padding:0 14px;font:500 16px/1.2 "Inter Tight",Inter,system-ui,sans-serif;background:#fff;color:#0f172a}.DropAlert__form button{min-height:48px;border:0;border-radius:999px;background:#0066ff;color:#fff;font:700 15px/1 "Inter Tight",Inter,system-ui,sans-serif;cursor:pointer;margin-top:4px}.DropAlert__msg{margin:4px 0 0;font-size:13.5px;min-height:18px;color:#e2e8f0}.DropAlert__msg.is-error{color:#fca5a5}.DropAlert__msg.is-ok a{color:#fff;font-weight:700}@media (min-width:720px){.DropAlert__form{grid-template-columns:1fr 1.4fr auto;align-items:end}.DropAlert__form label{grid-row:1}.DropAlert__form select{grid-column:1;grid-row:2}.DropAlert__form input{grid-column:2;grid-row:2}.DropAlert__form button{grid-column:3;grid-row:2;margin-top:0;padding:0 22px}.DropAlert__msg{grid-column:1/-1}}</style>
+    <section class="DropAlert" id="drop-alert" aria-labelledby="dropAlertTitle">
+    <div class="Wrap"><div class="DropAlert__box">
+    <h2 id="dropAlertTitle">Get your city&#39;s drop alert</h2>
+    <p class="DropAlert__dek">Leave your email and pick your city. We will let you know when that city's Race Day drop is featured.</p>
+    <form class="DropAlert__form" data-region="eu" data-source="site" novalidate>
+    <label for="dropAlertCity">City</label>
+    <select id="dropAlertCity" name="city"><option value="any">Any city</option><option value="paris-eiffel">Paris Eiffel</option><option value="gent">Gent</option><option value="manchester">Manchester</option><option value="amsterdam">Amsterdam</option><option value="verona">Verona</option><option value="toulouse">Toulouse</option><option value="vienna">Vienna</option><option value="mechelen">Mechelen</option><option value="glasgow">Glasgow</option><option value="madrid">Madrid</option><option value="copenhagen">Copenhagen</option><option value="rotterdam">Rotterdam</option><option value="warsaw">Warsaw</option><option value="paris-grand-palais">Paris Grand Palais</option><option value="cologne">Cologne</option><option value="malaga">Málaga</option><option value="london-olympia">London Olympia</option><option value="lyon">Lyon</option><option value="cardiff">Cardiff</option><option value="rimini">Rimini</option><option value="europe-tour">Europe 26/27 Tour</option><option value="stockholm">Stockholm</option><option value="frankfurt">Frankfurt</option></select>
+    <label for="dropAlertEmail">Email</label>
+    <input id="dropAlertEmail" type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@email.com" required />
+    <button type="submit">Notify me</button>
+    <p class="DropAlert__msg" role="status" aria-live="polite"></p>
+    </form>
+    </div></div>
+    </section>
+
     <section class="Ship" aria-label="Shipping and fit">
       <div class="Wrap Ship__in">
         <div>
@@ -231,6 +247,8 @@
   </footer>
 <script src="utm.js?v=20261209eu"></script>
 <script src="eu.js?v=20261219cut" defer></script>
+<script src="drop-alert.js?v=20261220alert" defer></script>
+<script src="native-cart.js?v=20261220cart" defer></script>
 <script data-goatcounter="https://apexhybridco.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
