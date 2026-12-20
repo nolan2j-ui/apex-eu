@@ -8,7 +8,7 @@
 (function () {
   if (window.ApexNativeCart) return;
   var API = "https://apex-storefront-proxy-stoopline.vercel.app/api/fw";
-  var SHOP = "https://apex-hybrid-co-shop.fourthwall.com";
+  var SHOP = "https://checkout.apexhybridco.com";
   var REGION = (document.documentElement.getAttribute("data-apex-region") || (/(^|\.)eu\.apexhybridco\.com$/.test(location.hostname) ? "eu" : "us"));
   var SUPPORTED_CUR = ["USD", "CAD", "MXN", "EUR", "GBP"];
   var CUR_KEY = "apex_fw_currency";
@@ -397,8 +397,7 @@
     body.innerHTML = html;
     var needSize = sizes.length > 1 && !pick.size;
     var soldOut = match && !available(match);
-    foot.innerHTML = '<button type="button" class="ApexCart__co ApexPick__add" data-pick-add' + (needSize || !pick.variant ? " disabled" : "") + ">" + (soldOut ? "Sold out" : (needSize ? "Select a size" : "Add to bag")) + "</button>" +
-      (pick.fallback ? '<a class="ApexPick__direct" href="' + esc(pick.fallback) + '">View on Fourthwall</a>' : "");
+    foot.innerHTML = '<button type="button" class="ApexCart__co ApexPick__add" data-pick-add' + (needSize || !pick.variant ? " disabled" : "") + ">" + (soldOut ? "Sold out" : (needSize ? "Select a size" : "Add to bag")) + "</button>";
   }
 
   function confirmPick(btn) {
