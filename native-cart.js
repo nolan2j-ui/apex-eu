@@ -76,6 +76,72 @@
   function track(path) {
     try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: path, title: path, event: true }); } catch (_) {}
   }
+
+  /* First-touch traffic source (utm_source / ref / external referrer host), kept in sessionStorage so it
+     survives navigation between /ig/, /calendar.html and the homepage. Shared with drop-alert.js. */
+  function evClean(s, fb) { var v = String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60); return v || fb || "unknown"; }
+  function normSource(raw) {
+    var s = String(raw || "").toLowerCase();
+    if (!s) return "";
+    if (/tiktok/.test(s)) return "tiktok";
+    if (/instagram|instagr\.am|(^|[^a-z])ig([^a-z]|$)/.test(s)) return "instagram";
+    if (/pinterest|pin\.it/.test(s)) return "pinterest";
+    if (/google/.test(s)) return "google";
+    if (/facebook|fb\.com|fb\.me/.test(s)) return "facebook";
+    if (/youtube|youtu\.be/.test(s)) return "youtube";
+    if (/bing/.test(s)) return "bing";
+    return s.replace(/^(www|m|l|lm)\./, "").replace(/[^a-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
+  }
+  function trafficSource() {
+    var saved = ssGet("apex_src");
+    if (saved) return saved;
+    var src = "";
+    try {
+      var q = new URLSearchParams(location.search);
+      src = normSource(q.get("utm_source") || q.get("ref") || "");
+      if (!src) { try { src = normSource((JSON.parse(ssGet("apex_utm") || "{}") || {}).utm_source); } catch (_) {} }
+      if (!src && document.referrer) {
+        var h = new URL(document.referrer).hostname;
+        if (h && h !== location.hostname && !/(^|\.)apexhybridco\.com$/.test(h)) src = normSource(h);
+      }
+      if (!src && location.pathname.indexOf("/ig") === 0) src = "instagram";
+    } catch (_) {}
+    if (!src) src = "direct";
+    ssSet("apex_src", src);
+    return src;
+  }
+  trafficSource();
+  function trackEvent(path, title) {
+    var tries = 0;
+    (function send() {
+      tries++;
+      if (window.goatcounter && window.goatcounter.count) { try { window.goatcounter.count({ path: path, title: title || path, event: true }); } catch (_) {} }
+      else if (tries < 40) setTimeout(send, 250);
+    })();
+  }
+  /* City for city products (e.g. chicago-race-day-hoodie -> chicago), otherwise the product slug. */
+  function cityOrSlug(slug) {
+    var s = evClean(slug, "unknown");
+    var m = s.match(/^(.+?)-race-day-(hoodie|windbreaker|tee|jacket)(-eu)?$/);
+    return m ? m[1] : s;
+  }
+  var SLUG_KEY = "apex_fw_vslug_" + REGION;
+  function rememberSlug(variantId, slug) {
+    if (!variantId || !slug) return;
+    var map = {};
+    try { map = JSON.parse(lsGet(SLUG_KEY) || "{}") || {}; } catch (_) {}
+    map[variantId] = slug;
+    var keys = Object.keys(map);
+    if (keys.length > 60) keys.slice(0, keys.length - 60).forEach(function (k) { delete map[k]; });
+    lsSet(SLUG_KEY, JSON.stringify(map));
+  }
+  function itemSlug(it) {
+    var v = (it && it.variant) || {};
+    if (v.product && v.product.slug) return v.product.slug;
+    try { var map = JSON.parse(lsGet(SLUG_KEY) || "{}") || {}; if (v.id && map[v.id]) return map[v.id]; } catch (_) {}
+    var nm = (v.product && v.product.name) || String(v.name || "").split(" - ")[0];
+    return nm ? evClean(nm, "unknown") : "unknown";
+  }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function money(p) {
     if (!p || p.value == null) return "";
@@ -267,7 +333,13 @@
       var prClear = t.closest("[data-promo-clear]");
       if (prClear) { setPromo(""); statusMsg = ""; render(); return; }
       var co = t.closest("[data-checkout]");
-      if (co) { var u = checkoutUrl(); if (u) { track("native-cart/checkout/" + REGION); co.textContent = "Opening secure checkout..."; location.href = u; } return; }
+      if (co) { var u = checkoutUrl(); if (u) { (function () {
+          var keys = [], n = 0;
+          ((cart && cart.items) || []).forEach(function (it) { var k = cityOrSlug(itemSlug(it)); if (keys.indexOf(k) === -1) keys.push(k); n += Number(it.quantity) || 1; });
+          var primary = keys.length === 1 ? keys[0] : (keys.length ? "multi" : "empty");
+          var src = trafficSource();
+          trackEvent("native-cart/checkout/" + REGION + "/" + primary + "/" + evClean(src, "direct"), "Checkout " + REGION + " " + primary + " items=" + n + " " + CURRENCY + " " + src);
+        })(); co.textContent = "Opening secure checkout..."; location.href = u; } return; }
       var opt = t.closest(".ApexPick__opt");
       if (opt && pick && !opt.disabled) { pick[opt.getAttribute("data-kind")] = opt.getAttribute("data-val"); renderPick(); return; }
       var add = t.closest("[data-pick-add]");
@@ -403,8 +475,11 @@
   function confirmPick(btn) {
     if (!pick || !pick.variant) return;
     btn.disabled = true; btn.textContent = "Adding...";
+    var addedSlug = (pick.product && pick.product.slug) || "";
+    rememberSlug(pick.variant.id, addedSlug);
     addVariant(pick.variant.id, 1).then(function () {
-      track("native-cart/add/" + REGION);
+      var src = trafficSource();
+      trackEvent("native-cart/add/" + REGION + "/" + cityOrSlug(addedSlug) + "/" + evClean(src, "direct"), "Add to bag " + REGION + " " + (addedSlug || "unknown") + " " + src);
       mode = "cart"; pick = null; statusMsg = "Added to your bag."; statusErr = false; render();
       if (!upsellList) loadUpsells();
     }).catch(function () {
