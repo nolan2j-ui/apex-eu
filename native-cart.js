@@ -566,6 +566,17 @@
     if (add && document.getElementById("staticBuyNowBtn") && REGION !== "eu") {
       ev.preventDefault(); ev.stopPropagation();
       addFromPdp(add);
+      return;
+    }
+    var fwLink = t.closest('a[href*="fourthwall.com"]');
+    if (fwLink && !fwLink.closest(".ApexCart") && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey && !ev.altKey && ev.button === 0) {
+      var fwSlug = slugFromUrl(fwLink.getAttribute("href"));
+      if (fwSlug) {
+        ev.preventDefault(); ev.stopPropagation();
+        build(); open(); body.innerHTML = '<p class="ApexCart__empty">Loading...</p>'; foot.innerHTML = "";
+        getProduct(fwSlug).then(function (p) { showPicker(p, { fallback: fwLink.href }); }).catch(function () { location.href = fwLink.href; });
+        return;
+      }
     }
   }, true);
 
