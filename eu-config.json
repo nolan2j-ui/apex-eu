@@ -302,6 +302,20 @@
    "price": "",
    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/frankfurt-race-day-windbreaker-eu",
    "photo": "wb-frankfurt"
+  },
+  {
+   "key": "helsinki",
+   "city": "Helsinki",
+   "name": "Helsinki Race Day Windbreaker",
+   "price": "",
+   "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/helsinki-race-day-windbreaker-eu",
+   "photo": "wb-helsinki",
+   "hoodie": {
+    "name": "Helsinki Race Day Hoodie",
+    "price": "",
+    "buy": "https://apex-hybrid-co-shop.fourthwall.com/en-eur/products/helsinki-race-day-hoodie-eu",
+    "photo": "hd-helsinki"
+   }
   }
  ],
  "gear": [
@@ -383,7 +397,7 @@
    "country": "Finland",
    "dates": "18–20 Dec 2026",
    "slug": "helsinki",
-   "product": "1km-split"
+   "wb": "helsinki"
   },
   {
    "city": "Manchester",
@@ -530,7 +544,7 @@
    "country": "Finland",
    "dates": "16–18 Apr 2027",
    "slug": "helsinki-2",
-   "product": "1km-split"
+   "wb": "helsinki"
   },
   {
    "city": "London Olympia",
